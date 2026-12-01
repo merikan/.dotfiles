@@ -124,9 +124,9 @@
 
 [wt]
 	basedir = ./.wt
-	copyignored = true
-	copyuntracked = true
-	copymodified = true
+	# copyignored = true
+	# copyuntracked = true
+	# copymodified = true
 
 [hook "hk-commit-msg"]
 	command = test \"${HK:-1}\" = \"0\" || hk run commit-msg  \"$@\"
