@@ -1,0 +1,6 @@
+# Findings that are known false positives, one fingerprint per line (<file>:<rule>:<line>).
+# If an upstream skill update moves a line, the hook fails again; update the line number here.
+
+# Placeholder connection-string example (user "user", password "pass") in CodeGuard's
+# credential-detection docs.
+config/agents/skills/codeguard/rules/codeguard-1-hardcoded-credentials.md:generic-credential-uri:37

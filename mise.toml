@@ -4,6 +4,9 @@ betterleaks = "latest"
 shfmt = "latest"
 shellcheck = "latest"
 
+[task_config]
+includes = ["etc/mise/tasks.toml", "etc/mise/tasks/"]
+
 [settings]
 lockfile = true
 slsa = true

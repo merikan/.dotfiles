@@ -1,0 +1,5 @@
+# Inline tasks for this repo. Script tasks live in etc/mise/tasks/, where the path gives the
+# task name (etc/mise/tasks/agents/skills/update -> agents:skills:update).
+#
+# Included from mise.toml via [task_config] includes; task names are top-level here
+# (no "tasks." prefix).

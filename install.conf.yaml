@@ -20,6 +20,9 @@
       force: true
     ~/.config:
       recursive: true
+    # skills are linked one by one, so skills removed from config/agents/skills leave dead links
+    ~/.claude/skills:
+    ~/.gemini/config/skills:
 
 # ---------------------------------------------------------------------------------------------
 # --  Setup
