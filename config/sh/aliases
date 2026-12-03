@@ -51,7 +51,7 @@ command -v dfc >/dev/null 2>&1 && alias df='dfc' # colorized df
 # nono
 alias nn='nono'
 alias nnc='nono run --allow-cwd --profile claude-local -- claude'
-alias nno='nono run --allow-cwd --profile opencode-local -- opencode'
+alias nno='nono run --allow-cwd --profile opencode-local -- opencode --standalone'
 alias nnp='nono run --allow-cwd --profile pi-local -- pi'
 alias nnm='nono run --allow-cwd --profile omp-local -- omp'
 #tmux
