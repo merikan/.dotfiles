@@ -2,8 +2,8 @@
 #
 # My list of aliases and they are shell agnostic
 
-has() {  # has command?
-   command -v $1 >/dev/null 2>&1 && return 0 || return 1
+has() { # has command?
+  command -v $1 >/dev/null 2>&1 && return 0 || return 1
 }
 
 # Navigation -----------------------
@@ -45,9 +45,9 @@ alias fgrep='fgrep --color=auto' # Highlight matches
 alias bc='bc -l'
 alias wget='wget -c'
 alias ln='ln -i'
-alias ncdu='ncdu --color dark' # NCurses Disk Usage
+alias ncdu='ncdu --color dark'                      # NCurses Disk Usage
 command -v ccat >/dev/null 2>&1 && alias cat='ccat' # colorizing cat
-command -v dfc >/dev/null 2>&1 && alias df='dfc' # colorized df
+command -v dfc >/dev/null 2>&1 && alias df='dfc'    # colorized df
 # nono
 alias nn='nono'
 alias nnc='nono run --allow-cwd --profile claude-local -- claude'
@@ -58,7 +58,7 @@ alias nnm='nono run --allow-cwd --profile omp-local -- omp'
 alias tm='tmux'
 #tmux start; attach to an existing session or restore resurrect https://github.com/tmux-plugins/tmux-resurrect/issues/139#issuecomment-241715139
 alias tms='tmux attach || { (while ! tmux run-shell ~/.tmux/plugins/tmux-resurrect/scripts/restore.sh; do sleep 0.2; done)& tmux ; }'
-alias tma='tmux a -t '   # tmux attach a target session
+alias tma='tmux a -t ' # tmux attach a target session
 
 # copy/paste command with prompt string into the shell
 # alias $='__prompt_string_'
@@ -87,7 +87,7 @@ alias t='task'
 alias tt="task --taskfile $XDG_CONFIG_HOME/go-task/Taskfile.yaml"
 alias df='df -h'
 alias hist='history | grep $1' #requires an argument
-alias pg='ps aux | grep'  #requires an argument
+alias pg='ps aux | grep'       #requires an argument
 alias un='tar -zxvf'
 alias mountedinfo='df -hT'
 alias openports='netstat -nape --inet'
@@ -99,7 +99,7 @@ alias du1='du -h --max-depth=1'
 alias ducks='du -cksh * | sort -rn|head -11' # Lists folders and files sizes in the current folder
 alias da='date "+%Y-%m-%d %A    %T %Z"'
 alias scp-bash='scp ~/.bashrc ~/.bash_completion ~/.bash_profile ~/.profile ~/.bash_functions ~/.bash_aliases ~/.functions ~/.aliases' # copy bash files to server, requires username@hostname:
-alias veewee='bundle exec veewee'  # do the veewee
+alias veewee='bundle exec veewee'                                                                                                      # do the veewee
 alias g='git'
 alias gg='lazygit'
 command -v nvim >/dev/null 2>&1 && alias vim="nvim"
