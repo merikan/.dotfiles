@@ -1,27 +1,72 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "ollama": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Ollama (local)",
-      "options": {
-        "baseURL": "http://localhost:11434/v1"
+  "model": "strata/qwen3.8-flash-next-q2_0",
+  "compaction": {
+    "auto": true,
+    "buffer": 13672
+  },
+  "share": "disabled",
+  "providers": {
+    "strata": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Strata (local)",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8899/v1",
+        "apiKey": "strata-local"
       },
       "models": {
-        "qwen3:8b": {
-          "name": "qwen3:8b"
-        },
-        "gemma3": {
-          "name": "Gemma 3"
-        },
-        "llama2": {
-          "name": "Llama 2"
-        },
-        "gpt-oss": {
-          "name": "gpt-oss"
-        },
-        "granite3.3:8b": {
-          "name": "granite3.3:8b"
+        "qwen3.8-flash-next-q2_0": {
+          "name": "Qwen3.8-Flash-Next (Strata, local)",
+          "type": "chat",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              },
+              "body": {
+                "reasoning_budget_tokens": 2048
+              }
+            },
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "budget",
+              "body": {
+                "reasoning_budget_tokens": 4096
+              }
+            }
+          ],
+          "limit": {
+            "context": 32768,
+            "input": 28672,
+            "output": 4096
+          }
         }
       }
     }
