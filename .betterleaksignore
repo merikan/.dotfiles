@@ -3,4 +3,4 @@
 
 # Placeholder connection-string example (user "user", password "pass") in CodeGuard's
 # credential-detection docs.
-config/agents/skills/codeguard/rules/codeguard-1-hardcoded-credentials.md:generic-credential-uri:37
+config/agents/skills/codeguard/references/hardcoded-credentials.md:generic-credential-uri:30

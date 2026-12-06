@@ -7,11 +7,11 @@
     "url": "https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
   },
   "ayghri/i-have-adhd": {
-    "commit": "e2b7b78789e132c286d11f104dcb2bb7038bd403",
+    "commit": "cac5dd3efd9edbc241056c5059e0d7cf6da89311",
     "skills": {
       "i-have-adhd": "skills/i-have-adhd"
     },
-    "url": "https://github.com/ayghri/i-have-adhd/tree/e2b7b78789e132c286d11f104dcb2bb7038bd403"
+    "url": "https://github.com/ayghri/i-have-adhd/tree/cac5dd3efd9edbc241056c5059e0d7cf6da89311"
   },
   "cloudflare/security-audit-skill": {
     "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
@@ -21,11 +21,11 @@
     "url": "https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
   },
   "cosai-oasis/project-codeguard": {
-    "commit": "1da7e109679306267fab779126a566c1d237fd20",
+    "commit": "8c84806909a1b19562dde4c28726bdd0c0d22f86",
     "skills": {
       "codeguard": "skills/codeguard"
     },
-    "url": "https://github.com/cosai-oasis/project-codeguard/tree/1da7e109679306267fab779126a566c1d237fd20"
+    "url": "https://github.com/cosai-oasis/project-codeguard/tree/8c84806909a1b19562dde4c28726bdd0c0d22f86"
   },
   "local": {
     "skills": {
@@ -33,7 +33,7 @@
     }
   },
   "mattpocock/skills": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
+    "commit": "f72828b1963140a33111a18bb3c4c64ebac305bc",
     "skills": {
       "ask-matt": "skills/engineering/ask-matt",
       "chief-of-staff": "skills/in-progress/chief-of-staff",
@@ -76,7 +76,7 @@
       "writing-fragments": "skills/in-progress/writing-fragments",
       "writing-shape": "skills/in-progress/writing-shape"
     },
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643"
+    "url": "https://github.com/mattpocock/skills/tree/f72828b1963140a33111a18bb3c4c64ebac305bc"
   },
   "petergyang/no-ai-slop": {
     "commit": "000650b156983f5159695b441477f4e63b25dc85",
