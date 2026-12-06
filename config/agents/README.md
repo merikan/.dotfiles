@@ -82,7 +82,7 @@ Since everything is in my dotfiles Git repository, I am not afraid of losing any
 
 The task only updates this repo. Each agent sees the changes after the next dotfiles install, which links new skills into its skills folder and removes links to skills that are gone.
 
-The task also writes [`skills-sources.json`](./skills-sources.json): the source repository, commit, and a GitHub link for every skill (`"source": "local"` for my own). When a skill changes, `git diff` on that file shows which repository it came from and which commit it moved to. To look one up: `jq .tdd config/agents/skills-sources.json`.
+The task also writes [`skills-sources.json`](./skills-sources.json), grouped by source repository: each group has the commit, a GitHub link, and its skills mapped to their folder in that repository (my own skills are under `local`). When a skill changes, `git diff` on that file shows which repository it came from and which commit it moved to. To look one up: `jq 'to_entries[] | select(.value.skills.tdd) | .key' config/agents/skills-sources.json`.
 
 ## AGENTS.md
 

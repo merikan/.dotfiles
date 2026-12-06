@@ -79,17 +79,24 @@ for skill in "${own_skills[@]}"; do
   cp -R "$target/$skill" "$stage/.agents/skills/"
 done
 
-# Where each skill comes from, taken from the lock file the CLI wrote in the temporary state dir.
+# Where each skill comes from, grouped by source repository and taken from the lock file the CLI
+# wrote in the temporary state dir. Each skill maps its installed name to its folder in the source.
 # Timestamps are left out so a rerun without upstream changes leaves the file unchanged.
 jq --sort-keys '
-  .skills | map_values({
-    source,
-    commit,
-    path: .skillPath,
-    url: (if .sourceType == "github" then
-      "\(.sourceUrl | sub("\\.git$"; ""))/tree/\(.commit)/\(.skillPath | sub("/?SKILL\\.md$"; ""))"
-    else null end)
-  }) + ($ARGS.positional | map({key: ., value: {source: "local"}}) | from_entries)
+  (.skills | to_entries | group_by(.value.source) | map(
+    .[0].value as $first
+    | if (map(.value.commit) | unique | length) > 1 then
+        error("\($first.source): skills are pinned to different commits")
+      else . end
+    | {key: $first.source, value: {
+        commit: $first.commit,
+        url: (if $first.sourceType == "github" then
+          "\($first.sourceUrl | sub("\\.git$"; ""))/tree/\($first.commit)"
+        else null end),
+        skills: (map({key, value: (.value.skillPath | sub("/?SKILL\\.md$"; ""))}) | from_entries)
+      }}
+  ) | from_entries)
+  + {local: {skills: ($ARGS.positional | map({key: ., value: "config/agents/skills/\(.)"}) | from_entries)}}
 ' "$stage/state/skills/.skill-lock.json" --args "${own_skills[@]}" >"$stage/sources.json"
 
 diff <(ls "$target") <(ls "$stage/.agents/skills") | sed -n 's/^< /removed: /p; s/^> /added:   /p' || true

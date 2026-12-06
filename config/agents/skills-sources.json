@@ -1,275 +1,88 @@
 {
-  "ask-matt": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/ask-matt/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/ask-matt"
-  },
-  "chief-of-staff": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/in-progress/chief-of-staff/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/in-progress/chief-of-staff"
-  },
-  "claude-handoff": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/in-progress/claude-handoff/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/in-progress/claude-handoff"
-  },
-  "code-review": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/code-review/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/code-review"
-  },
-  "codebase-design": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/codebase-design/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/codebase-design"
-  },
-  "codeguard": {
-    "commit": "1da7e109679306267fab779126a566c1d237fd20",
-    "path": "skills/codeguard/SKILL.md",
-    "source": "cosai-oasis/project-codeguard",
-    "url": "https://github.com/cosai-oasis/project-codeguard/tree/1da7e109679306267fab779126a566c1d237fd20/skills/codeguard"
-  },
-  "diagnosing-bugs": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/diagnosing-bugs/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/diagnosing-bugs"
-  },
-  "domain-modeling": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/domain-modeling/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/domain-modeling"
-  },
-  "git-guardrails-claude-code": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/misc/git-guardrails-claude-code/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/misc/git-guardrails-claude-code"
-  },
-  "grill-me": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/productivity/grill-me/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/grill-me"
-  },
-  "grill-with-docs": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/grill-with-docs/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/grill-with-docs"
-  },
-  "grilling": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/productivity/grilling/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/grilling"
-  },
-  "handoff": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/productivity/handoff/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/handoff"
-  },
-  "i-have-adhd": {
-    "commit": "e2b7b78789e132c286d11f104dcb2bb7038bd403",
-    "path": "skills/i-have-adhd/SKILL.md",
-    "source": "ayghri/i-have-adhd",
-    "url": "https://github.com/ayghri/i-have-adhd/tree/e2b7b78789e132c286d11f104dcb2bb7038bd403/skills/i-have-adhd"
-  },
-  "implement": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/implement/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/implement"
-  },
-  "implement-spec": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/implement-spec/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/implement-spec"
-  },
-  "improve-codebase-architecture": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/improve-codebase-architecture/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/improve-codebase-architecture"
-  },
-  "loop-me": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/in-progress/loop-me/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/in-progress/loop-me"
-  },
-  "migrate-to-shoehorn": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/misc/migrate-to-shoehorn/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/misc/migrate-to-shoehorn"
-  },
-  "no-ai-slop": {
-    "commit": "000650b156983f5159695b441477f4e63b25dc85",
-    "path": "skills/no-ai-slop/SKILL.md",
-    "source": "petergyang/no-ai-slop",
-    "url": "https://github.com/petergyang/no-ai-slop/tree/000650b156983f5159695b441477f4e63b25dc85/skills/no-ai-slop"
-  },
-  "perfect-docs": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/in-progress/perfect-docs/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/in-progress/perfect-docs"
-  },
-  "ponytail": {
+  "DietrichGebert/ponytail": {
     "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
-    "path": "skills/ponytail/SKILL.md",
-    "source": "DietrichGebert/ponytail",
-    "url": "https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail"
+    "skills": {
+      "ponytail": "skills/ponytail"
+    },
+    "url": "https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10"
   },
-  "pr": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/pr/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/pr"
+  "ayghri/i-have-adhd": {
+    "commit": "e2b7b78789e132c286d11f104dcb2bb7038bd403",
+    "skills": {
+      "i-have-adhd": "skills/i-have-adhd"
+    },
+    "url": "https://github.com/ayghri/i-have-adhd/tree/e2b7b78789e132c286d11f104dcb2bb7038bd403"
   },
-  "prototype": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/prototype/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/prototype"
-  },
-  "research": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/research/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/research"
-  },
-  "retro": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/retro/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/retro"
-  },
-  "scaffold-exercises": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/misc/scaffold-exercises/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/misc/scaffold-exercises"
-  },
-  "security-audit": {
+  "cloudflare/security-audit-skill": {
     "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
-    "path": "skills/security-audit/SKILL.md",
-    "source": "cloudflare/security-audit-skill",
-    "url": "https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit"
+    "skills": {
+      "security-audit": "skills/security-audit"
+    },
+    "url": "https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
   },
-  "setup-matt-pocock-skills": {
+  "cosai-oasis/project-codeguard": {
+    "commit": "1da7e109679306267fab779126a566c1d237fd20",
+    "skills": {
+      "codeguard": "skills/codeguard"
+    },
+    "url": "https://github.com/cosai-oasis/project-codeguard/tree/1da7e109679306267fab779126a566c1d237fd20"
+  },
+  "local": {
+    "skills": {
+      "writing-review": "config/agents/skills/writing-review"
+    }
+  },
+  "mattpocock/skills": {
     "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/setup-matt-pocock-skills"
+    "skills": {
+      "ask-matt": "skills/engineering/ask-matt",
+      "chief-of-staff": "skills/in-progress/chief-of-staff",
+      "claude-handoff": "skills/in-progress/claude-handoff",
+      "code-review": "skills/engineering/code-review",
+      "codebase-design": "skills/engineering/codebase-design",
+      "diagnosing-bugs": "skills/engineering/diagnosing-bugs",
+      "domain-modeling": "skills/engineering/domain-modeling",
+      "git-guardrails-claude-code": "skills/misc/git-guardrails-claude-code",
+      "grill-me": "skills/productivity/grill-me",
+      "grill-with-docs": "skills/engineering/grill-with-docs",
+      "grilling": "skills/productivity/grilling",
+      "handoff": "skills/productivity/handoff",
+      "implement": "skills/engineering/implement",
+      "implement-spec": "skills/engineering/implement-spec",
+      "improve-codebase-architecture": "skills/engineering/improve-codebase-architecture",
+      "loop-me": "skills/in-progress/loop-me",
+      "migrate-to-shoehorn": "skills/misc/migrate-to-shoehorn",
+      "perfect-docs": "skills/in-progress/perfect-docs",
+      "pr": "skills/engineering/pr",
+      "prototype": "skills/engineering/prototype",
+      "research": "skills/engineering/research",
+      "retro": "skills/engineering/retro",
+      "scaffold-exercises": "skills/misc/scaffold-exercises",
+      "setup-matt-pocock-skills": "skills/engineering/setup-matt-pocock-skills",
+      "setup-pre-commit": "skills/misc/setup-pre-commit",
+      "setup-ts-deep-modules": "skills/in-progress/setup-ts-deep-modules",
+      "software-factory": "skills/in-progress/software-factory",
+      "tdd": "skills/engineering/tdd",
+      "teach": "skills/productivity/teach",
+      "to-questionnaire": "skills/productivity/to-questionnaire",
+      "to-spec": "skills/engineering/to-spec",
+      "to-tickets": "skills/engineering/to-tickets",
+      "triage": "skills/engineering/triage",
+      "wait-what": "skills/productivity/wait-what",
+      "wayfinder": "skills/engineering/wayfinder",
+      "wizard": "skills/engineering/wizard",
+      "writing-beats": "skills/in-progress/writing-beats",
+      "writing-for-agents": "skills/productivity/writing-for-agents",
+      "writing-fragments": "skills/in-progress/writing-fragments",
+      "writing-shape": "skills/in-progress/writing-shape"
+    },
+    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643"
   },
-  "setup-pre-commit": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/misc/setup-pre-commit/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/misc/setup-pre-commit"
-  },
-  "setup-ts-deep-modules": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/in-progress/setup-ts-deep-modules/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/in-progress/setup-ts-deep-modules"
-  },
-  "software-factory": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/in-progress/software-factory/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/in-progress/software-factory"
-  },
-  "tdd": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/tdd/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/tdd"
-  },
-  "teach": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/productivity/teach/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/teach"
-  },
-  "to-questionnaire": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/productivity/to-questionnaire/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/to-questionnaire"
-  },
-  "to-spec": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/to-spec/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/to-spec"
-  },
-  "to-tickets": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/to-tickets/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/to-tickets"
-  },
-  "triage": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/triage/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/triage"
-  },
-  "wait-what": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/productivity/wait-what/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/wait-what"
-  },
-  "wayfinder": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/wayfinder/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wayfinder"
-  },
-  "wizard": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/engineering/wizard/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/engineering/wizard"
-  },
-  "writing-beats": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/in-progress/writing-beats/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/in-progress/writing-beats"
-  },
-  "writing-for-agents": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/productivity/writing-for-agents/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/productivity/writing-for-agents"
-  },
-  "writing-fragments": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/in-progress/writing-fragments/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/in-progress/writing-fragments"
-  },
-  "writing-review": {
-    "source": "local"
-  },
-  "writing-shape": {
-    "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
-    "path": "skills/in-progress/writing-shape/SKILL.md",
-    "source": "mattpocock/skills",
-    "url": "https://github.com/mattpocock/skills/tree/fe3b143d813e0d9f0b22531e4e4c5f239745d643/skills/in-progress/writing-shape"
+  "petergyang/no-ai-slop": {
+    "commit": "000650b156983f5159695b441477f4e63b25dc85",
+    "skills": {
+      "no-ai-slop": "skills/no-ai-slop"
+    },
+    "url": "https://github.com/petergyang/no-ai-slop/tree/000650b156983f5159695b441477f4e63b25dc85"
   }
 }
