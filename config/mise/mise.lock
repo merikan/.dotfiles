@@ -130,57 +130,54 @@ url = "https://github.com/jyjeanne/okf-rs/releases/download/0.8.0/okf-rs-x86_64-
 url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/790985215"
 
 [[tools.gradle]]
-version = "9.9.2"
+version = "9.9.3"
 backend = "aqua:gradle/gradle"
 
 [tools.gradle."platforms.linux-arm64"]
-checksum = "sha256:971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b"
+checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.2/gradle-9.9.2-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/769089888"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
 
 [tools.gradle."platforms.linux-arm64-musl"]
-checksum = "sha256:971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b"
+checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.2/gradle-9.9.2-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/769089888"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
 
 [tools.gradle."platforms.linux-x64"]
-checksum = "sha256:971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b"
+checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.2/gradle-9.9.2-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/769089888"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
 
 [tools.gradle."platforms.linux-x64-musl"]
-checksum = "sha256:971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b"
+checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.2/gradle-9.9.2-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/769089888"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
 
 [tools.gradle."platforms.macos-arm64"]
-checksum = "sha256:971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.2/gradle-9.9.2-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/769089888"
+checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
 
 [tools.gradle."platforms.macos-x64"]
-checksum = "sha256:971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b"
+checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.2/gradle-9.9.2-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/769089888"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
 
 [tools.gradle."platforms.windows-x64"]
-checksum = "sha256:971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b"
+checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.2/gradle-9.9.2-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/769089888"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
 
 [[tools.java]]
 version = "27.0.1.1+4"
 backend = "core:java"
-unsupported_platforms = [
-    "macos-x64",
-    "windows-x64",
-]
+unsupported_platforms = ["macos-x64"]
 
 [tools.java.options]
 shorthand_vendor = "temurin"
@@ -205,53 +202,57 @@ url = "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0
 checksum = "sha256:bd5ff11de5e247372e8b27df700938bd02fe8fe81e24cd297e1daeb027d3151b"
 url = "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_aarch64_mac_hotspot_27.0.1.1_4.tar.gz"
 
+[tools.java."platforms.windows-x64"]
+checksum = "sha256:e3e9ac4d0f9213ae8b79021063bcfe3111aabf42b94b9a28e836fe75e719fd87"
+url = "https://github.com/adoptium/temurin27-binaries/releases/download/jdk-27.0.1.1%2B4/OpenJDK27U-jdk_x64_windows_hotspot_27.0.1.1_4.zip"
+
 [[tools.kotlin]]
-version = "2.4.21"
+version = "2.5.0"
 backend = "github:JetBrains/kotlin"
 
 [tools.kotlin.options]
 asset_pattern = "kotlin-compiler-*.zip"
 
 [tools.kotlin."platforms.linux-arm64"]
-checksum = "sha256:7cc140e76daf416a0424a5557f99afd7ca89ebd463ea1101261e3e01c33e75cd"
+checksum = "sha256:eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27"
 checksum_source = "mise-versions"
-url = "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-compiler-2.4.21.zip"
-url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/621287401"
+url = "https://github.com/JetBrains/kotlin/releases/download/v2.5.0/kotlin-compiler-2.5.0.zip"
+url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/821634481"
 
 [tools.kotlin."platforms.linux-arm64-musl"]
-checksum = "sha256:7cc140e76daf416a0424a5557f99afd7ca89ebd463ea1101261e3e01c33e75cd"
+checksum = "sha256:eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27"
 checksum_source = "mise-versions"
-url = "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-compiler-2.4.21.zip"
-url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/621287401"
+url = "https://github.com/JetBrains/kotlin/releases/download/v2.5.0/kotlin-compiler-2.5.0.zip"
+url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/821634481"
 
 [tools.kotlin."platforms.linux-x64"]
-checksum = "sha256:7cc140e76daf416a0424a5557f99afd7ca89ebd463ea1101261e3e01c33e75cd"
+checksum = "sha256:eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27"
 checksum_source = "mise-versions"
-url = "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-compiler-2.4.21.zip"
-url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/621287401"
+url = "https://github.com/JetBrains/kotlin/releases/download/v2.5.0/kotlin-compiler-2.5.0.zip"
+url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/821634481"
 
 [tools.kotlin."platforms.linux-x64-musl"]
-checksum = "sha256:7cc140e76daf416a0424a5557f99afd7ca89ebd463ea1101261e3e01c33e75cd"
+checksum = "sha256:eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27"
 checksum_source = "mise-versions"
-url = "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-compiler-2.4.21.zip"
-url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/621287401"
+url = "https://github.com/JetBrains/kotlin/releases/download/v2.5.0/kotlin-compiler-2.5.0.zip"
+url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/821634481"
 
 [tools.kotlin."platforms.macos-arm64"]
-checksum = "sha256:7cc140e76daf416a0424a5557f99afd7ca89ebd463ea1101261e3e01c33e75cd"
-url = "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-compiler-2.4.21.zip"
-url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/621287401"
+checksum = "sha256:eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27"
+url = "https://github.com/JetBrains/kotlin/releases/download/v2.5.0/kotlin-compiler-2.5.0.zip"
+url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/821634481"
 
 [tools.kotlin."platforms.macos-x64"]
-checksum = "sha256:7cc140e76daf416a0424a5557f99afd7ca89ebd463ea1101261e3e01c33e75cd"
+checksum = "sha256:eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27"
 checksum_source = "mise-versions"
-url = "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-compiler-2.4.21.zip"
-url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/621287401"
+url = "https://github.com/JetBrains/kotlin/releases/download/v2.5.0/kotlin-compiler-2.5.0.zip"
+url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/821634481"
 
 [tools.kotlin."platforms.windows-x64"]
-checksum = "sha256:7cc140e76daf416a0424a5557f99afd7ca89ebd463ea1101261e3e01c33e75cd"
+checksum = "sha256:eed3e0c994d7588d27f74e80c5623a97118006d78ed2c5bb756af97903815a27"
 checksum_source = "mise-versions"
-url = "https://github.com/JetBrains/kotlin/releases/download/v2.4.21/kotlin-compiler-2.4.21.zip"
-url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/621287401"
+url = "https://github.com/JetBrains/kotlin/releases/download/v2.5.0/kotlin-compiler-2.5.0.zip"
+url_api = "https://api.github.com/repos/JetBrains/kotlin/releases/assets/821634481"
 
 [[tools.kscript]]
 version = "4.2.3"
