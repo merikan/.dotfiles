@@ -18,6 +18,8 @@
   },
   "filesystem": {
     "allow": [],
-    "read": []
+    "read": [
+      "$HOME/.dotfiles/config/opencode" // symlink target of ~/.config/opencode/*
+    ]
   }
 }
