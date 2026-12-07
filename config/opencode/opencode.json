@@ -1,9 +1,9 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "strata/qwen3.8-flash-next-q2_0",
+  "model": "strata/qwen4-35b-a3b-ud-iq4_xs",
   "compaction": {
     "auto": true,
-    "buffer": 13672
+    "buffer": 60548
   },
   "share": "disabled",
   "providers": {
@@ -66,6 +66,59 @@
             "context": 32768,
             "input": 28672,
             "output": 4096
+          }
+        },
+        "qwen4-35b-a3b-ud-iq4_xs": {
+          "name": "Qwen4-35B-A3B (Strata, local)",
+          "type": "chat",
+          "capabilities": {
+            "tools": true,
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ],
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "toggle": true
+            }
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              },
+              "body": {
+                "reasoning_budget_tokens": 2048
+              }
+            },
+            {
+              "id": "none",
+              "body": {
+                "reasoning_effort": "none"
+              }
+            },
+            {
+              "id": "budget",
+              "body": {
+                "reasoning_budget_tokens": 4096
+              }
+            }
+          ],
+          "limit": {
+            "context": 131072,
+            "input": 126976,
+            "output": 16384
           }
         }
       }
