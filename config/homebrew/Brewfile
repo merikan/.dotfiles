@@ -223,7 +223,7 @@ brew "k6"                                           # open-source load testing t
 ### ---------------------------------------------------- ###
 
 # coding agents
-brew "anomalyco/tap/opencode", trusted: true        # ai agent for the terminal
+brew "opencode"                                     # ai agent for the terminal
 brew "pi-coding-agent"                              # a minimal agent harness
 brew "can1357/tap/omp", trusted: true               # pi coding agent with the ide wired in
 cask "antigravity-cli"                              # terminal interface for antigravity agents
