@@ -337,13 +337,16 @@ brew "glab"                                         # gitlab cli
 
 brew "lazygit"                                      # simple terminal UI for git commands
 brew "tareqmy/tap/gitwig", trusted: true            # a rust based tui an alternative to sourcetree
-brew "hunk"                                         # review-first terminal diff viewer for agent-authored changesets
 
 brew "ghq"                                          # git remote repository management made easy
 brew "difi"                                         # a nice diff viewer
 brew "git-delta"                                    # syntax-highlighting pager for git, diff, and grep output
 brew "diffnav"                                      # a git diff pager based on delta but with a file tree
+# code review
 brew "agavra/tap/tuicr", trusted: true              # a code review tui with vim keybindings
+brew "matheusfillipe/diffler/diffler", trusted: true # code review tui with mcp built-in
+brew "hunk"                                         # review-first terminal diff viewer for agent-authored changesets
+
 cask "merikan/tools/guitar", trusted: true          # git client with fast topological & chronological graph rendering
 
 brew "gitui"                                        # an awesome tui for git
