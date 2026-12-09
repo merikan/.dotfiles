@@ -1,0 +1,48 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "local-llama": {
+      "name": "llama.cpp (local)",
+      "baseUrl": "http://127.0.0.1:9931/v1",
+      "api": "openai-completions",
+      "apiKey": "!cat ~/.local/state/llm/api-key",
+      "models": [
+        {
+          "id": "qwen4-35b-a3b",
+          "name": "Qwen4-35B-A3B (local)",
+          "reasoning": true,
+          "contextWindow": 131072,
+          "maxTokens": 16384,
+          "thinkingLevelMap": {
+            "minimal": "low",
+            "low": "low",
+            "medium": "high",
+            "high": "high",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "id": "huihui-qwen3.8-27b-abliterated",
+          "name": "Huihui Qwen3.8-27B abliterated (local)",
+          "reasoning": true,
+          "contextWindow": 131072,
+          "maxTokens": 16384,
+          "thinkingLevelMap": {
+            "minimal": "low",
+            "low": "low",
+            "medium": "medium",
+            "high": "xhigh",
+            "xhigh": "xhigh"
+          }
+        }
+      ]
+    },
+    "ollama": {
+      "name": "Ollama (local)",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "api": "openai-completions",
+      "apiKey": "ollama",
+      "models": []
+    }
+  }
+}

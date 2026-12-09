@@ -35,6 +35,8 @@
       "$HOME/.local/share/mise/installs",
       "$HOME/.sdkman/candidates",
       "$HOME/bin"
+      // local llms
+      "$HOME/.local/state/llm/api-key"
     ],
     "allow": [
       "@git:common-dir" // worktree shared (main) .git directory

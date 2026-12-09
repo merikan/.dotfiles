@@ -136,6 +136,10 @@
     ~/.config/lsd:
         path: config/lsd/*
         glob: true
+    # llama.cpp
+    ~/.config/llama:
+      path: config/llama/*
+      glob: true
     # liquidprompt
     ~/.liquidpromptrc: config/liquidprompt/liquidpromptrc
     # mackup
@@ -168,10 +172,14 @@
         path: config/obsidian/obsidian/*
         glob: true
     ~/Notes/.obsidian.vimrc: config/obsidian/obsidian.vimrc
+    # omp (oh-my-pi): only the local model config, the rest of ~/.omp is runtime state
+    ~/.omp/agent/models.yml: config/omp/models.yml
     # opencode
     ~/.config/opencode:
         path: config/opencode/*
         glob: true
+    # pi: only the local model config, the rest of ~/.pi is runtime state
+    ~/.pi/agent/models.json: config/pi/models.json
     # powerline
     ~/.config/powerline: config/powerline
     # resterm

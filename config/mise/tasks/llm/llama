@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+
+#MISE description="Start llama-server in router mode (GGUF presets), stopping Ollama first"
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../lib source=llm.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../lib/llm.sh"
+
+usage() {
+  cat <<USAGE
+  Usage: mise run llm:llama [options]
+
+  Start llama-server in router mode on 127.0.0.1:$LLM_GGUF_PORT, with the presets from
+  $LLM_PRESETS. Stops Ollama first: one engine at a time.
+
+  Options:
+    -h, --help    Show this help message.
+
+USAGE
+}
+
+parse_args() {
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    *)
+      error "Unknown argument: $1"
+      usage >&2
+      exit 1
+      ;;
+    esac
+  done
+}
+
+prereq() {
+  require_tools llama-server curl lsof openssl
+}
+
+# -----------------------------------------------------------------------------
+# Start llama-server in the background and wait until it answers.
+#
+# @global LLM_PRESETS, LLM_GGUF_PORT, LLM_API_KEY_FILE
+# -----------------------------------------------------------------------------
+start_llama() {
+  if engine_running llama; then
+    info "llama-server already running at $LLM_GGUF_URL"
+    return 0
+  fi
+  [[ -f "$LLM_PRESETS" ]] || die "presets file not found: $LLM_PRESETS"
+
+  stop_engine ollama
+  port_in_use "$LLM_GGUF_PORT" && die "port $LLM_GGUF_PORT is taken by another process (see: lsof -iTCP:$LLM_GGUF_PORT)"
+
+  ensure_api_key
+  local log
+  log="$(log_file llama)"
+  info "starting llama-server, log: $log"
+  nohup llama-server \
+    --host 127.0.0.1 --port "$LLM_GGUF_PORT" \
+    --models-preset "$LLM_PRESETS" \
+    --models-max 1 \
+    --api-key-file "$LLM_API_KEY_FILE" \
+    >"$log" 2>&1 &
+  echo $! >"$(pid_file llama)"
+
+  wait_for_url "$LLM_GGUF_URL/health" llama-server "$log"
+  info "llama-server ready at $LLM_GGUF_URL/v1 (models load on first request, or: mise run llm:load <model>)"
+}
+
+main() {
+  prereq
+  parse_args "$@"
+  start_llama
+}
+
+main "$@"

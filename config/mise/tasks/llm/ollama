@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+
+#MISE description="Start Ollama with models in ~/.local/share/llm/ollama, stopping llama-server first"
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../lib source=llm.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../lib/llm.sh"
+
+usage() {
+  cat <<USAGE
+  Usage: mise run llm:ollama [options]
+
+  Start \`ollama serve\` on 127.0.0.1:11434 with models in $LLM_OLLAMA_DIR, one loaded model
+  at most and a 128K context. Stops llama-server first: one engine at a time.
+
+  Options:
+    -h, --help    Show this help message.
+
+USAGE
+}
+
+parse_args() {
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    *)
+      error "Unknown argument: $1"
+      usage >&2
+      exit 1
+      ;;
+    esac
+  done
+}
+
+prereq() {
+  require_tools ollama curl lsof
+}
+
+# -----------------------------------------------------------------------------
+# Start ollama serve in the background with our settings and wait until it answers.
+#
+# @global LLM_OLLAMA_DIR, LLM_OLLAMA_URL
+# -----------------------------------------------------------------------------
+start_ollama() {
+  if engine_running ollama; then
+    info "ollama already running at $LLM_OLLAMA_URL"
+    return 0
+  fi
+
+  stop_engine llama
+  if port_in_use 11434; then
+    die "port 11434 is taken, probably by the Ollama menu-bar app; quit it so OLLAMA_MODELS=$LLM_OLLAMA_DIR applies"
+  fi
+
+  local log
+  log="$(log_file ollama)"
+  info "starting ollama, log: $log"
+  OLLAMA_MODELS="$LLM_OLLAMA_DIR" \
+    OLLAMA_MAX_LOADED_MODELS=1 \
+    OLLAMA_CONTEXT_LENGTH=131072 \
+    OLLAMA_KEEP_ALIVE=10m \
+    nohup ollama serve >"$log" 2>&1 &
+  echo $! >"$(pid_file ollama)"
+
+  wait_for_url "$LLM_OLLAMA_URL/api/version" ollama "$log"
+  info "ollama ready at $LLM_OLLAMA_URL (pull with: OLLAMA_MODELS=$LLM_OLLAMA_DIR ollama pull <model>)"
+}
+
+main() {
+  prereq
+  parse_args "$@"
+  start_ollama
+}
+
+main "$@"

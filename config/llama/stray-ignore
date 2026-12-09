@@ -1,0 +1,5 @@
+# Models outside ~/.local/share/llm that `mise run llm:disk` should NOT warn about.
+# One shell glob per line, matched against the full file path. Say why next to each entry.
+
+# Handy (speech-to-text app) keeps its ASR model in the Hugging Face cache, on purpose.
+*/models--handy-computer--*

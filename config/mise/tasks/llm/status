@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+
+#MISE description="Show which engine runs and which model is loaded"
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../lib source=llm.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../lib/llm.sh"
+
+usage() {
+  cat <<USAGE
+  Usage: mise run llm:status [options]
+
+  Show whether llama-server or Ollama runs, with pid and URL, and the state of each model.
+
+  Options:
+    -h, --help    Show this help message.
+
+USAGE
+}
+
+parse_args() {
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    *)
+      error "Unknown argument: $1"
+      usage >&2
+      exit 1
+      ;;
+    esac
+  done
+}
+
+prereq() {
+  require_tools curl jq
+}
+
+# -----------------------------------------------------------------------------
+# Print each running engine with its models.
+# -----------------------------------------------------------------------------
+show_status() {
+  local any=0 pid
+  if pid="$(engine_pid llama)"; then
+    any=1
+    echo "llama-server  running  pid $pid  $LLM_GGUF_URL/v1"
+    gguf_api GET /models | jq -r '.data[] | select(.source != "cache") | "  \(.status.value | ascii_upcase)\t\(.id)"'
+  fi
+  if pid="$(engine_pid ollama)"; then
+    any=1
+    echo "ollama        running  pid $pid  $LLM_OLLAMA_URL"
+    OLLAMA_HOST="${LLM_OLLAMA_URL#http://}" ollama ps | sed 's/^/  /'
+  fi
+  ((any)) || echo "no engine running (start one with: mise run llm:llama or mise run llm:ollama)"
+}
+
+main() {
+  prereq
+  parse_args "$@"
+  show_status
+}
+
+main "$@"

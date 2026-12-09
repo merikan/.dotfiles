@@ -1,22 +1,22 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "strata/qwen4-35b-a3b-ud-iq4_xs",
+  "model": "llama.cpp/qwen4-35b-a3b",
   "compaction": {
     "auto": true,
     "buffer": 60548
   },
   "share": "disabled",
   "providers": {
-    "strata": {
+    "llama.cpp": {
       "package": "@opencode/ai/providers/openai-compatible",
-      "name": "Strata (local)",
+      "name": "llama.cpp (local)",
       "settings": {
-        "baseURL": "http://127.0.0.1:8899/v1",
-        "apiKey": "strata-local"
+        "baseURL": "http://127.0.0.1:9931/v1",
+        "apiKey": "{file:~/.local/state/llm/api-key}"
       },
       "models": {
-        "qwen3.8-flash-next-q2_0": {
-          "name": "Qwen3.8-Flash-Next (Strata, local)",
+        "qwen4-35b-a3b": {
+          "name": "Qwen4-35B-A3B UD-Q4_K_XL (llama.cpp, local)",
           "type": "chat",
           "capabilities": {
             "tools": true,
@@ -30,8 +30,8 @@
               "supported": true,
               "effort": [
                 "low",
-                "medium",
-                "high"
+                "high",
+                "xhigh"
               ],
               "toggle": true
             }
@@ -39,37 +39,14 @@
           "compatibility": {
             "reasoningField": "reasoning_content"
           },
-          "variants": [
-            {
-              "id": "low",
-              "settings": {
-                "reasoningEffort": "low"
-              },
-              "body": {
-                "reasoning_budget_tokens": 2048
-              }
-            },
-            {
-              "id": "none",
-              "body": {
-                "reasoning_effort": "none"
-              }
-            },
-            {
-              "id": "budget",
-              "body": {
-                "reasoning_budget_tokens": 4096
-              }
-            }
-          ],
           "limit": {
-            "context": 32768,
-            "input": 28672,
-            "output": 4096
+            "context": 131072,
+            "input": 126976,
+            "output": 16384
           }
         },
-        "qwen4-35b-a3b-ud-iq4_xs": {
-          "name": "Qwen4-35B-A3B (Strata, local)",
+        "huihui-qwen3.8-27b-abliterated": {
+          "name": "Huihui Qwen3.8-27B abliterated (llama.cpp, local)",
           "type": "chat",
           "capabilities": {
             "tools": true,
@@ -84,7 +61,7 @@
               "effort": [
                 "low",
                 "medium",
-                "high"
+                "xhigh"
               ],
               "toggle": true
             }
@@ -92,29 +69,6 @@
           "compatibility": {
             "reasoningField": "reasoning_content"
           },
-          "variants": [
-            {
-              "id": "low",
-              "settings": {
-                "reasoningEffort": "low"
-              },
-              "body": {
-                "reasoning_budget_tokens": 2048
-              }
-            },
-            {
-              "id": "none",
-              "body": {
-                "reasoning_effort": "none"
-              }
-            },
-            {
-              "id": "budget",
-              "body": {
-                "reasoning_budget_tokens": 4096
-              }
-            }
-          ],
           "limit": {
             "context": 131072,
             "input": 126976,
@@ -122,6 +76,15 @@
           }
         }
       }
+    },
+    "ollama": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "name": "Ollama (local)",
+      "settings": {
+        "baseURL": "http://127.0.0.1:11434/v1",
+        "apiKey": "ollama"
+      },
+      "models": {}
     }
   }
 }

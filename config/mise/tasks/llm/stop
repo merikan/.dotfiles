@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+
+#MISE description="Stop llama-server and Ollama"
+#USAGE flag "-n --dry-run" help="Show what would be stopped without stopping"
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../lib source=llm.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../lib/llm.sh"
+
+DRY_RUN=false
+
+usage() {
+  cat <<USAGE
+  Usage: mise run llm:stop [options]
+
+  Stop llama-server and Ollama, if they were started by llm:llama or llm:ollama.
+
+  Options:
+    -n, --dry-run    Show what would be stopped without stopping.
+    -h, --help       Show this help message.
+
+USAGE
+}
+
+parse_args() {
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -n | --dry-run)
+      DRY_RUN=true
+      shift 1
+      ;;
+    *)
+      error "Unknown argument: $1"
+      usage >&2
+      exit 1
+      ;;
+    esac
+  done
+}
+
+prereq() {
+  require_tools seq
+}
+
+# -----------------------------------------------------------------------------
+# Stop both engines.
+#
+# @global DRY_RUN
+# -----------------------------------------------------------------------------
+stop_engines() {
+  local engine pid
+  for engine in llama ollama; do
+    if $DRY_RUN; then
+      if pid="$(engine_pid "$engine")"; then
+        info "[DRY-RUN] Would stop $engine (pid $pid)"
+      fi
+    else
+      stop_engine "$engine"
+    fi
+  done
+  if $DRY_RUN; then
+    info "Dry run complete. Nothing was stopped."
+  else
+    info "all engines stopped"
+  fi
+}
+
+main() {
+  prereq
+  parse_args "$@"
+  stop_engines
+}
+
+main "$@"

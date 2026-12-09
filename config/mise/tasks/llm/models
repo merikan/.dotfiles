@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+
+#MISE description="List the model inventory from presets.ini, with load state and missing files"
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../lib source=llm.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../lib/llm.sh"
+
+usage() {
+  cat <<USAGE
+  Usage: mise run llm:models [options]
+
+  List the model inventory from $LLM_PRESETS: the notes above each preset, whether
+  it is loaded, missing model files, the Ollama models block, and a hint when models sit outside
+  the store.
+
+  Options:
+    -h, --help    Show this help message.
+
+USAGE
+}
+
+parse_args() {
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    *)
+      error "Unknown argument: $1"
+      usage >&2
+      exit 1
+      ;;
+    esac
+  done
+}
+
+prereq() {
+  require_tools awk curl jq
+}
+
+# -----------------------------------------------------------------------------
+# Router state per model id ("<id>\t<state>" lines), empty if llama-server isn't running.
+#
+# @return  state lines (stdout)
+# -----------------------------------------------------------------------------
+router_states() {
+  engine_running llama || return 0
+  gguf_api GET /models | jq -r '.data[] | select(.source != "cache") | "\(.id)\t\(.status.value)"'
+}
+
+# -----------------------------------------------------------------------------
+# Turn presets.ini into records: S<TAB>name, C<TAB>comment, M<TAB>model path,
+# O (Ollama heading), L<TAB>Ollama line. Comment lines directly above a [section]
+# belong to it; blank or key lines reset the buffer.
+#
+# @return  records (stdout)
+# -----------------------------------------------------------------------------
+inventory_records() {
+  awk '
+    function strip(s) { sub(/^;[ ]?/, "", s); return s }
+    /^; == Ollama models ==/ { ollama = 1; started = 0; print "O"; next }
+    ollama { if ($0 ~ /^;[ ]*$/) { started = 1; next } if (started && /^;/) print "L\t" strip($0); next }
+    /^\[\*\]/ { buf = ""; next }
+    /^\[/ {
+      name = substr($0, 2, length($0) - 2); print "S\t" name
+      n = split(buf, lines, "\n"); for (i = 1; i < n; i++) print "C\t" lines[i]
+      buf = ""; next
+    }
+    /^;/ { buf = buf strip($0) "\n"; next }
+    /^[[:space:]]*model[[:space:]]*=/ { p = $0; sub(/^[^=]*=[[:space:]]*/, "", p); print "M\t" p; buf = ""; next }
+    { buf = "" }
+  ' "$LLM_PRESETS"
+}
+
+# -----------------------------------------------------------------------------
+# Print the inventory with each model's state.
+#
+# @global LLM_PRESETS, LLM_OLLAMA_DIR
+# -----------------------------------------------------------------------------
+show_inventory() {
+  [[ -f "$LLM_PRESETS" ]] || die "presets file not found: $LLM_PRESETS"
+  local states kind value state label
+  states="$(router_states)"
+
+  while IFS=$'\t' read -r kind value; do
+    case "$kind" in
+    S)
+      state="$(awk -F'\t' -v m="$value" '$1 == m { print $2 }' <<<"$states")"
+      if [[ -n "$state" ]]; then
+        label="$state"
+      elif engine_running llama; then
+        label="not known to the running server: restart it after editing presets.ini (llm:stop, llm:llama)"
+      else
+        label="server not running"
+      fi
+      printf '\n%s  [%s]\n' "$value" "$label"
+      ;;
+    C) printf '  %s\n' "$value" ;;
+    M) [[ -f "${value/#\~/$HOME}" ]] || printf '  ! model file missing, download it with llm:pull: %s\n' "$value" ;;
+    O) printf '\nOllama models (%s)\n' "$LLM_OLLAMA_DIR" ;;
+    L) printf '  %s\n' "$value" ;;
+    esac
+  done < <(inventory_records)
+}
+
+# -----------------------------------------------------------------------------
+# One-line hint about models outside the store; details in llm:disk.
+# -----------------------------------------------------------------------------
+show_stray_hint() {
+  local stray_bytes
+  stray_bytes="$(stray_files | awk -F'\t' '{ sum += $2 } END { print sum + 0 }')"
+  ((stray_bytes > 0)) || return 0
+  printf '\n! %s GB of models outside the store, see: mise run llm:disk\n' \
+    "$(LC_ALL=C awk -v b="$stray_bytes" 'BEGIN { printf "%.1f", b / 1e9 }')"
+}
+
+main() {
+  prereq
+  parse_args "$@"
+  show_inventory
+  show_stray_hint
+}
+
+main "$@"

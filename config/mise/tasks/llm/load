@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+
+#MISE description="Load a model from presets.ini into llama-server (unloads the current one)"
+#USAGE arg "<model>" help="Section name in presets.ini"
+#USAGE complete "model" run="sed -n 's/^\\[\\(.*\\)\\][[:space:]]*$/\\1/p' ~/.config/llama/presets.ini | grep -v '^\\*$'"
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../lib source=llm.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../lib/llm.sh"
+
+MODEL=""
+
+usage() {
+  cat <<USAGE
+  Usage: mise run llm:load [options] <model>
+
+  Load a model into the running llama-server and wait until it is ready. A model that is already
+  loaded or sleeping counts as loaded.
+
+  Arguments:
+    model         Section name in $LLM_PRESETS
+
+  Options:
+    -h, --help    Show this help message.
+
+USAGE
+}
+
+parse_args() {
+  local positional_args=()
+
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -*)
+      error "Unknown option: $1"
+      usage >&2
+      exit 1
+      ;;
+    *)
+      positional_args+=("$1")
+      shift 1
+      ;;
+    esac
+  done
+
+  if [[ ${#positional_args[@]} -ne 1 ]]; then
+    error "Incorrect number of arguments. Expected 1, got ${#positional_args[@]}."
+    usage >&2
+    exit 1
+  fi
+  MODEL="${positional_args[0]}"
+}
+
+prereq() {
+  require_tools curl jq
+}
+
+# -----------------------------------------------------------------------------
+# Load a preset into llama-server and wait until the router reports it loaded.
+#
+# @global MODEL
+# -----------------------------------------------------------------------------
+load_model() {
+  grep -qxF "$MODEL" < <(preset_names) || die "no preset named '$MODEL', available: $(preset_names | paste -sd ' ' -)"
+  require_gguf
+
+  # A sleeping model is loaded too: it wakes on the next request.
+  local state
+  state="$(model_state "$MODEL")"
+  case "$state" in
+  loaded | sleeping)
+    info "$MODEL already loaded ($state)"
+    return 0
+    ;;
+  loading) info "$MODEL is already loading" ;;
+  *)
+    info "loading $MODEL"
+    gguf_api POST /models/load -d "$(jq -n --arg m "$MODEL" '{model: $m}')" >/dev/null
+    ;;
+  esac
+
+  local log
+  log="$(log_file llama)"
+  for _ in $(seq 1 600); do
+    state="$(model_state "$MODEL")"
+    case "$state" in
+    loaded | sleeping)
+      info "$MODEL loaded"
+      return 0
+      ;;
+    unloaded | failed) die "$MODEL failed to load ($state), see: tail -n 50 $log" ;;
+    esac
+    sleep 0.5
+  done
+  die "$MODEL did not finish loading in 5 minutes, see: $log"
+}
+
+main() {
+  prereq
+  parse_args "$@"
+  load_model
+}
+
+main "$@"

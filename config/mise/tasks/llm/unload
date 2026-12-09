@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+
+#MISE description="Unload all models from llama-server, keeping the server running"
+#USAGE flag "-n --dry-run" help="Show what would be unloaded without unloading"
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../lib source=llm.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../lib/llm.sh"
+
+DRY_RUN=false
+
+usage() {
+  cat <<USAGE
+  Usage: mise run llm:unload [options]
+
+  Unload every loaded, loading or sleeping model from llama-server to free its memory. The server
+  keeps running.
+
+  Options:
+    -n, --dry-run    Show what would be unloaded without unloading.
+    -h, --help       Show this help message.
+
+USAGE
+}
+
+parse_args() {
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -n | --dry-run)
+      DRY_RUN=true
+      shift 1
+      ;;
+    *)
+      error "Unknown argument: $1"
+      usage >&2
+      exit 1
+      ;;
+    esac
+  done
+}
+
+prereq() {
+  require_tools curl jq
+}
+
+# -----------------------------------------------------------------------------
+# Unload every model the router holds in memory.
+#
+# @global DRY_RUN
+# -----------------------------------------------------------------------------
+unload_models() {
+  require_gguf
+  local loaded model
+  loaded="$(gguf_api GET /models | jq -r '.data[] | select(.status.value == "loaded" or .status.value == "loading" or .status.value == "sleeping") | .id')"
+  if [[ -z "$loaded" ]]; then
+    info "no model loaded"
+    return 0
+  fi
+  while IFS= read -r model; do
+    if $DRY_RUN; then
+      info "[DRY-RUN] Would unload $model"
+    else
+      info "unloading $model"
+      gguf_api POST /models/unload -d "$(jq -n --arg m "$model" '{model: $m}')" >/dev/null
+    fi
+  done <<<"$loaded"
+}
+
+main() {
+  prereq
+  parse_args "$@"
+  unload_models
+}
+
+main "$@"

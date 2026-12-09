@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+
+#MISE description="Follow the log of the running engine"
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../lib source=llm.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../lib/llm.sh"
+
+usage() {
+  cat <<USAGE
+  Usage: mise run llm:logs [options]
+
+  Follow the log of the running engine (Ctrl-C to stop). To search a log instead, read the file
+  directly: $LLM_STATE_DIR/llama.log or ollama.log.
+
+  Options:
+    -h, --help    Show this help message.
+
+USAGE
+}
+
+parse_args() {
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    *)
+      error "Unknown argument: $1"
+      usage >&2
+      exit 1
+      ;;
+    esac
+  done
+}
+
+prereq() {
+  require_tools tail
+}
+
+# -----------------------------------------------------------------------------
+# Replace this process with tail -f on the running engine's log.
+# -----------------------------------------------------------------------------
+follow_log() {
+  local engine
+  for engine in llama ollama; do
+    if engine_running "$engine"; then
+      exec tail -n 50 -f "$(log_file "$engine")"
+    fi
+  done
+  die "no engine running"
+}
+
+main() {
+  prereq
+  parse_args "$@"
+  follow_log
+}
+
+main "$@"

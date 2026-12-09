@@ -1,0 +1,125 @@
+#!/usr/bin/env bash
+
+#MISE description="Show model disk usage against the budget, unused GGUFs and models outside the store"
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../lib source=llm.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../lib/llm.sh"
+
+usage() {
+  cat <<USAGE
+  Usage: mise run llm:disk [options]
+
+  Show disk usage of the model store against the $LLM_DISK_BUDGET_GB GB budget, GGUFs that no
+  preset uses, and model files in places where other tools download them. Only reports, never
+  deletes.
+
+  Options:
+    -h, --help    Show this help message.
+
+USAGE
+}
+
+parse_args() {
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    *)
+      error "Unknown argument: $1"
+      usage >&2
+      exit 1
+      ;;
+    esac
+  done
+}
+
+prereq() {
+  require_tools du awk find stat df
+}
+
+# Sizes: du reports KiB; shown in GB (10^9 bytes). C locale for the decimal point.
+export LC_ALL=C
+kb() { du -sk "$1" 2>/dev/null | cut -f1; }
+gb() { awk -v k="$1" 'BEGIN { printf "%.1f", k * 1024 / 1e9 }'; }
+
+# -----------------------------------------------------------------------------
+# Print store usage per engine and the total against the budget.
+#
+# @global LLM_GGUF_DIR, LLM_OLLAMA_DIR, LLM_DISK_BUDGET_GB
+# -----------------------------------------------------------------------------
+show_budget() {
+  local gguf_kb ollama_kb total_kb budget_kb
+  gguf_kb="$(kb "$LLM_GGUF_DIR")"
+  ollama_kb="$(kb "$LLM_OLLAMA_DIR")"
+  total_kb=$((gguf_kb + ollama_kb))
+  budget_kb=$((LLM_DISK_BUDGET_GB * 1000 * 1000 * 1000 / 1024))
+
+  printf '%-8s %7s GB  %s\n' gguf "$(gb "$gguf_kb")" "$LLM_GGUF_DIR"
+  printf '%-8s %7s GB  %s\n' ollama "$(gb "$ollama_kb")" "$LLM_OLLAMA_DIR"
+  printf '%-8s %7s GB  of %s GB budget\n' total "$(gb "$total_kb")" "$LLM_DISK_BUDGET_GB"
+  ((total_kb <= budget_kb)) || warn "OVER BUDGET: remove models you no longer use"
+}
+
+# -----------------------------------------------------------------------------
+# List GGUFs that no preset uses. A GGUF counts as used when it sits in the same
+# directory as a preset's model= file (covers split shards and mmproj files next to it).
+# -----------------------------------------------------------------------------
+show_unused() {
+  local used_dirs f unused=()
+  used_dirs="$(preset_models | while read -r m; do dirname "$m"; done | sort -u)"
+  while IFS= read -r -d '' f; do
+    grep -qxF "$(dirname "$f")" <<<"$used_dirs" || unused+=("$f")
+  done < <(find "$LLM_GGUF_DIR" -name '*.gguf' -not -path '*/.cache/*' -print0)
+
+  ((${#unused[@]})) || return 0
+  echo
+  echo "GGUFs not used by any preset (candidates for deletion):"
+  for f in "${unused[@]}"; do
+    printf '  %6s  %s\n' "$(du -h "$f" | cut -f1)" "${f#"$LLM_GGUF_DIR"/}"
+  done
+}
+
+# -----------------------------------------------------------------------------
+# List model files outside the store, grouped per place, with readable file names.
+#
+# @global LLM_STRAY_IGNORE
+# -----------------------------------------------------------------------------
+show_strays() {
+  local report="" current="" total=0 count=0 names="" dir size f
+
+  flush() {
+    ((count)) || return 0
+    report+="$(printf '  %7s GB  %s (%d model files)' "$(gb $((total / 1024)))" "${current/#"$HOME"/\~}" "$count")"$'\n'"$names"
+  }
+
+  while IFS=$'\t' read -r dir size f; do
+    if [[ "$dir" != "$current" ]]; then
+      flush
+      current="$dir" total=0 count=0 names=""
+    fi
+    total=$((total + size)) count=$((count + 1))
+    [[ "$f" == */sha256-* ]] || names+="      ${f#"$dir"/}"$'\n'
+  done < <(stray_files)
+  flush
+
+  [[ -n "$report" ]] || return 0
+  echo
+  echo "Models outside the store (move them in with llm:pull, or delete them;"
+  echo "to keep one on purpose, add it to ${LLM_STRAY_IGNORE/#"$HOME"/\~}):"
+  printf '%s' "$report"
+}
+
+main() {
+  prereq
+  parse_args "$@"
+  show_budget
+  show_unused
+  show_strays
+  echo
+  echo "Free on disk: $(df -h "$LLM_MODELS_DIR" | awk 'NR==2 {print $4}')"
+}
+
+main "$@"

@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+
+#MISE description="Download GGUF files from Hugging Face into ~/.local/share/llm/gguf/<org>/<repo>"
+#USAGE arg "<repo>" help="Hugging Face repo, e.g. unsloth/Qwen4-35B-A3B-GGUF"
+#USAGE arg "[include]" help="Glob of files to fetch, e.g. 'UD-Q4_K_XL/*' (default: whole repo)"
+#USAGE flag "-n --dry-run" help="Show what would be downloaded without downloading"
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../lib source=llm.sh
+source "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/../../lib/llm.sh"
+
+REPO=""
+INCLUDE=""
+DRY_RUN=false
+
+usage() {
+  cat <<USAGE
+  Usage: mise run llm:pull [options] <repo> [include]
+
+  Download GGUF files from Hugging Face into $LLM_GGUF_DIR/<org>/<repo>.
+  hf only downloads files that changed, so running it again updates a model.
+
+  Arguments:
+    repo             Hugging Face repo, e.g. unsloth/Qwen4-35B-A3B-GGUF
+    include          Glob of files to fetch, e.g. 'UD-Q4_K_XL/*' (default: whole repo)
+
+  Options:
+    -n, --dry-run    Show what would be downloaded without downloading.
+    -h, --help       Show this help message.
+
+USAGE
+}
+
+parse_args() {
+  local positional_args=()
+
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -n | --dry-run)
+      DRY_RUN=true
+      shift 1
+      ;;
+    -*)
+      error "Unknown option: $1"
+      usage >&2
+      exit 1
+      ;;
+    *)
+      positional_args+=("$1")
+      shift 1
+      ;;
+    esac
+  done
+
+  local arg_count=${#positional_args[@]}
+  if [[ "$arg_count" -lt 1 || "$arg_count" -gt 2 ]]; then
+    error "Incorrect number of arguments. Expected 1 or 2, got $arg_count."
+    usage >&2
+    exit 1
+  fi
+  REPO="${positional_args[0]}"
+  INCLUDE="${positional_args[1]:-}"
+}
+
+prereq() {
+  require_tools hf
+}
+
+# -----------------------------------------------------------------------------
+# Download (part of) a Hugging Face repo into the store.
+#
+# @global REPO, INCLUDE, DRY_RUN
+# -----------------------------------------------------------------------------
+pull_model() {
+  [[ "$REPO" =~ ^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$ && "$REPO" != *..* ]] ||
+    die "repo must look like <org>/<name>, got: $REPO"
+
+  local dest="$LLM_GGUF_DIR/$REPO"
+  local args=(download "$REPO" --local-dir "$dest")
+  [[ -n "$INCLUDE" ]] && args+=(--include "$INCLUDE")
+
+  if $DRY_RUN; then
+    info "[DRY-RUN] Would run: hf ${args[*]}"
+    info "Dry run complete. Nothing was downloaded."
+    return 0
+  fi
+
+  info "hf ${args[*]}"
+  hf "${args[@]}"
+
+  info "downloaded into $dest"
+  info "add a section for it in $LLM_PRESETS, then check the budget with: mise run llm:disk"
+}
+
+main() {
+  prereq
+  parse_args "$@"
+  pull_model
+}
+
+main "$@"
