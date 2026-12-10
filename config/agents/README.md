@@ -61,6 +61,8 @@ I am using [`npx skills`](https://www.npmjs.com/package/skills) to install all m
 mise run agents:skills:update
 ```
 
+To preview the skills that would be added or removed without changing the repo, add `-n` (`--dry-run`). The script's tests live in [`etc/mise/tests/agents/skills/update.bats`](../../etc/mise/tests/agents/skills/update.bats) and run with `mise run test`. They use a fake `npx`, so nothing is downloaded.
+
 The list of skills lives in [`etc/mise/tasks/agents/skills/update`](../../etc/mise/tasks/agents/skills/update), the script behind the `agents:skills:update` task: one line per repository, optionally followed by the skill names to pick from it. To add or drop a skill, edit the list and run the task again.
 
 If two sources ship a skill with the same name, the task stops. Install one of them under another name with `skill=new-name`, alone on its line:

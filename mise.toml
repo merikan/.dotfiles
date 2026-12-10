@@ -1,6 +1,7 @@
 [tools]
 editorconfig-checker = "latest"
 betterleaks = "latest"
+bats = "latest"
 shfmt = "latest"
 shellcheck = "latest"
 

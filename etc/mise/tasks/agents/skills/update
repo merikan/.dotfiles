@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
+
 #MISE description="reinstall the preferred agent skills from scratch, dropping skills removed upstream"
-# Reinstall the preferred agent skills from scratch into config/agents/skills, so skills removed
-# upstream disappear here too. Run through mise: `mise run agents:skills:update`.
+#USAGE flag "-n --dry-run" help="Install into a temporary dir and show the changes, without touching the repo"
 set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../../../../config/mise/lib source=common.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../../../../../config/mise/lib/common.sh"
 
 # One source per line: "<repository> [skill ...]". No skill names = every skill in the repository.
 # To install a skill under another name (e.g. when two sources share a name), use "skill=new-name".
 # The CLI renames one skill at a time, so a renamed skill must be alone on its line:
 #   "mattpocock/skills tdd=matt-tdd"
-sources=(
+SOURCES=(
   "mattpocock/skills"
   "petergyang/no-ai-slop no-ai-slop"
   "DietrichGebert/ponytail ponytail"
@@ -17,90 +20,223 @@ sources=(
   "cloudflare/security-audit-skill security-audit"
 )
 # Skills I wrote myself; they live only in this repo and are carried over untouched.
-own_skills=(
+OWN_SKILLS=(
   writing-review
 )
 
-target="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)/config/agents/skills"
-sources_file="$(dirname "$target")/skills-sources.json" # source repo and commit of every skill
-npm_cache="$HOME/.npm"
-# node/npx may be mise shims, which break under the temporary HOME below (mise can no longer see
-# which configs are trusted). Resolve the real node directory now, while HOME is still real.
-node_bin=$(node -p process.execPath) # separate assignment so set -e catches a failing node
-node_dir=$(dirname "$node_bin")
-stage=$(mktemp -d)
-trap 'rm -rf "$stage"' EXIT
-seen="$stage/seen" # one "<skill> <repository>" line per installed skill, to catch name clashes
-: >"$seen"
+TARGET="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)/config/agents/skills"
+SOURCES_FILE="$(dirname "$TARGET")/skills-sources.json" # source repo and commit of every skill
+NPM_CACHE="$HOME/.npm"
+NODE_DIR="" # real node directory, set by resolve_node
+STAGE=""    # temporary dir, set by main and removed on exit
+SEEN=""     # one "<skill> <repository>" line per installed skill, to catch name clashes
+DRY_RUN=false
 
-# Prints the repository that already installed skill $1; fails if none did.
-installed_by() {
-  awk -v name="$1" '$1 == name { print $2; found = 1 } END { exit !found }' "$seen"
+usage() {
+  cat <<USAGE
+  Usage: mise run agents:skills:update [options]
+
+  Reinstall the preferred agent skills from scratch into $TARGET,
+  so skills removed upstream disappear here too. Skills are installed into a temporary dir
+  first; the repo is only changed when every source installed.
+
+  Options:
+    -n, --dry-run    Install into a temporary dir and show the changes, without touching the repo.
+    -h, --help       Show this help message.
+
+USAGE
 }
 
-for line in "${sources[@]}"; do
-  read -r repo skills <<<"$line"
-  args=(add "$repo" --global --yes --agent codex --json)
+parse_args() {
+  local positional_args=()
+
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -n | --dry-run)
+      DRY_RUN=true
+      shift 1
+      ;;
+    -*)
+      error "Unknown option: $1"
+      usage >&2
+      exit 1
+      ;;
+    *)
+      positional_args+=("$1")
+      shift 1
+      ;;
+    esac
+  done
+
+  if [[ ${#positional_args[@]} -ne 0 ]]; then
+    error "Incorrect number of arguments. Expected 0, got ${#positional_args[@]}."
+    usage >&2
+    exit 1
+  fi
+}
+
+prereq() {
+  local tools=("git" "node" "jq" "awk")
+  for tool in "${tools[@]}"; do
+    command -v "$tool" >/dev/null 2>&1 ||
+      die "Required tool not found: $tool"
+  done
+}
+
+# -----------------------------------------------------------------------------
+# node/npx may be mise shims, which break under the temporary HOME used for the
+# installs (mise can no longer see which configs are trusted). Resolve the real
+# node directory now, while HOME is still real.
+#
+# @global NODE_DIR
+# -----------------------------------------------------------------------------
+resolve_node() {
+  local node_bin
+  node_bin=$(node -p process.execPath) # separate assignment so set -e catches a failing node
+  NODE_DIR=$(dirname "$node_bin")
+}
+
+# -----------------------------------------------------------------------------
+# Print the repository that already installed a skill.
+#
+# @param name    Skill name
+# @global SEEN
+# @return        repository (stdout); fails if no repository installed the skill
+# -----------------------------------------------------------------------------
+installed_by() {
+  awk -v name="$1" '$1 == name { print $2; found = 1 } END { exit !found }' "$SEEN"
+}
+
+# -----------------------------------------------------------------------------
+# Install the skills of one source into the temporary dir and record their names.
+#
+# @param line    One SOURCES entry: "<repository> [skill ...]"
+# @global STAGE, SEEN, NODE_DIR, NPM_CACHE, TARGET
+# -----------------------------------------------------------------------------
+install_source() {
+  local repo skills skill name other
+  read -r repo skills <<<"$1"
+
+  local args=(add "$repo" --global --yes --agent codex --json)
   for skill in $skills; do
     if [[ $skill == *=* ]]; then
-      if [[ $skills != "$skill" ]]; then
-        echo "error: $repo: renamed skill '$skill' must be alone on its line" >&2
-        exit 1
-      fi
+      [[ $skills == "$skill" ]] || die "$repo: renamed skill '$skill' must be alone on its line"
       args+=(--skill "${skill%%=*}" --rename "${skill#*=}")
     else
       args+=(--skill "$skill")
     fi
   done
-  echo "Installing $repo${skills:+ ($skills)}"
+
+  info "Installing $repo${skills:+ ($skills)}"
   # Temporary HOME and state dir: the CLI installs into "$HOME/.agents/skills" and records a
   # lock file under $XDG_STATE_HOME, so neither the real skills nor the real lock file is touched.
-  if ! HOME="$stage" XDG_STATE_HOME="$stage/state" npm_config_cache="$npm_cache" PATH="$node_dir:$PATH" \
-    "$node_dir/npx" --yes skills@latest "${args[@]}" >"$stage/report.json" 2>"$stage/install.log" ||
-    ! jq -e 'length > 0 and all(.status == "installed")' "$stage/report.json" >/dev/null 2>&1; then
-    echo "error: installing $repo failed, $target is unchanged" >&2
-    cat "$stage/install.log" "$stage/report.json" >&2
+  if ! HOME="$STAGE" XDG_STATE_HOME="$STAGE/state" npm_config_cache="$NPM_CACHE" PATH="$NODE_DIR:$PATH" \
+    "$NODE_DIR/npx" --yes skills@latest "${args[@]}" >"$STAGE/report.json" 2>"$STAGE/install.log" ||
+    ! jq -e 'length > 0 and all(.status == "installed")' "$STAGE/report.json" >/dev/null 2>&1; then
+    error "installing $repo failed, $TARGET is unchanged"
+    cat "$STAGE/install.log" "$STAGE/report.json" >&2
     exit 1
   fi
+
   while read -r name; do
     if other=$(installed_by "$name"); then
-      echo "error: skill '$name' comes from both $other and $repo; rename one with \"$name=new-name\"" >&2
-      exit 1
+      die "skill '$name' comes from both $other and $repo; rename one with \"$name=new-name\""
     fi
-    echo "$name $repo" >>"$seen"
-  done < <(jq -r '.[].name' "$stage/report.json")
-done
+    echo "$name $repo" >>"$SEEN"
+  done < <(jq -r '.[].name' "$STAGE/report.json")
+}
 
-for skill in "${own_skills[@]}"; do
-  if other=$(installed_by "$skill"); then
-    echo "error: own skill '$skill' has the same name as a skill from $other; rename one of them" >&2
-    exit 1
+# -----------------------------------------------------------------------------
+# Copy the skills that live only in this repo into the temporary dir.
+#
+# @global OWN_SKILLS, STAGE, TARGET
+# -----------------------------------------------------------------------------
+copy_own_skills() {
+  local skill other
+  for skill in "${OWN_SKILLS[@]}"; do
+    if other=$(installed_by "$skill"); then
+      die "own skill '$skill' has the same name as a skill from $other; rename one of them"
+    fi
+    cp -R "$TARGET/$skill" "$STAGE/.agents/skills/"
+  done
+}
+
+# -----------------------------------------------------------------------------
+# Write where each skill comes from, grouped by source repository and taken from
+# the lock file the CLI wrote in the temporary state dir. Each skill maps its
+# installed name to its folder in the source. Timestamps are left out so a rerun
+# without upstream changes leaves the file unchanged.
+#
+# @global OWN_SKILLS, STAGE
+# -----------------------------------------------------------------------------
+write_sources() {
+  jq --sort-keys '
+    (.skills | to_entries | group_by(.value.source) | map(
+      .[0].value as $first
+      | if (map(.value.commit) | unique | length) > 1 then
+          error("\($first.source): skills are pinned to different commits")
+        else . end
+      | {key: $first.source, value: {
+          commit: $first.commit,
+          url: (if $first.sourceType == "github" then
+            "\($first.sourceUrl | sub("\\.git$"; ""))/tree/\($first.commit)"
+          else null end),
+          skills: (map({key, value: (.value.skillPath | sub("/?SKILL\\.md$"; ""))}) | from_entries)
+        }}
+    ) | from_entries)
+    + {local: {skills: ($ARGS.positional | map({key: ., value: "config/agents/skills/\(.)"}) | from_entries)}}
+  ' "$STAGE/state/skills/.skill-lock.json" --args "${OWN_SKILLS[@]}" >"$STAGE/sources.json"
+}
+
+# -----------------------------------------------------------------------------
+# Print the skills that are added or removed compared with the repo.
+#
+# @global STAGE, TARGET
+# -----------------------------------------------------------------------------
+show_changes() {
+  diff <(ls "$TARGET") <(ls "$STAGE/.agents/skills") | sed -n 's/^< /removed: /p; s/^> /added:   /p' || true
+}
+
+# -----------------------------------------------------------------------------
+# Replace the skills dir and the sources file in the repo with the new ones.
+#
+# @global STAGE, TARGET, SOURCES_FILE, DRY_RUN
+# -----------------------------------------------------------------------------
+replace_skills() {
+  if $DRY_RUN; then
+    info "[DRY-RUN] Would replace $TARGET"
+    info "[DRY-RUN] Would write $SOURCES_FILE"
+    info "Dry run complete. No changes were made."
+    return 0
   fi
-  cp -R "$target/$skill" "$stage/.agents/skills/"
-done
+  mv "$TARGET" "$STAGE/old"
+  mv "$STAGE/.agents/skills" "$TARGET"
+  mv "$STAGE/sources.json" "$SOURCES_FILE"
+  info "Done. Review with: git status $TARGET $SOURCES_FILE"
+}
 
-# Where each skill comes from, grouped by source repository and taken from the lock file the CLI
-# wrote in the temporary state dir. Each skill maps its installed name to its folder in the source.
-# Timestamps are left out so a rerun without upstream changes leaves the file unchanged.
-jq --sort-keys '
-  (.skills | to_entries | group_by(.value.source) | map(
-    .[0].value as $first
-    | if (map(.value.commit) | unique | length) > 1 then
-        error("\($first.source): skills are pinned to different commits")
-      else . end
-    | {key: $first.source, value: {
-        commit: $first.commit,
-        url: (if $first.sourceType == "github" then
-          "\($first.sourceUrl | sub("\\.git$"; ""))/tree/\($first.commit)"
-        else null end),
-        skills: (map({key, value: (.value.skillPath | sub("/?SKILL\\.md$"; ""))}) | from_entries)
-      }}
-  ) | from_entries)
-  + {local: {skills: ($ARGS.positional | map({key: ., value: "config/agents/skills/\(.)"}) | from_entries)}}
-' "$stage/state/skills/.skill-lock.json" --args "${own_skills[@]}" >"$stage/sources.json"
+main() {
+  prereq
+  parse_args "$@"
+  resolve_node
 
-diff <(ls "$target") <(ls "$stage/.agents/skills") | sed -n 's/^< /removed: /p; s/^> /added:   /p' || true
-mv "$target" "$stage/old"
-mv "$stage/.agents/skills" "$target"
-mv "$stage/sources.json" "$sources_file"
-echo "Done. Review with: git status $target $sources_file"
+  STAGE=$(mktemp -d "${TMPDIR:-/tmp}/skills-update.XXXXXX")
+  trap 'rm -rf "$STAGE"' EXIT
+  SEEN="$STAGE/seen"
+  : >"$SEEN"
+
+  local line
+  for line in "${SOURCES[@]}"; do
+    install_source "$line"
+  done
+  copy_own_skills
+  write_sources
+  show_changes
+  replace_skills
+}
+
+main "$@"
