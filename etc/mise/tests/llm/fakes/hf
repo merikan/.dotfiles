@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+#
+# Fake hf: records its arguments instead of downloading.
+echo "$*" >>"$FAKE_STATE/hf.log"

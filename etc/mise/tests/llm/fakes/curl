@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+#
+# Fake curl for the llm task tests. Answers like llama-server's router and Ollama, with the
+# router's models in $FAKE_STATE/models.json. Every request is logged to $FAKE_STATE/curl.log.
+# Knobs:
+#   $FAKE_STATE/down            exists: connection refused (exit 7)
+#   FAKE_LOAD_RESULT=<state>    state a model gets after /models/load (default: loaded)
+#   FAKE_API_KEY_FILE=<file>    reject requests whose bearer token differs from the file (401)
+set -euo pipefail
+
+jq() { if [[ -x /usr/bin/jq ]]; then /usr/bin/jq "$@"; else command jq "$@"; fi; }
+
+method=GET url="" body="" write_out="" token=""
+while [[ $# -gt 0 ]]; do
+  case $1 in
+  -X) method=$2 && shift ;;
+  -d) body=$2 && shift ;;
+  -w) write_out=$2 && shift ;;
+  -H)
+    [[ $2 == "Authorization: Bearer "* ]] && token=${2#Authorization: Bearer }
+    shift
+    ;;
+  -o) shift ;;
+  -*) ;;
+  *) url=$1 ;;
+  esac
+  shift
+done
+path="/${url#http://*/}"
+models="$FAKE_STATE/models.json"
+echo "$method $path $(jq -c . <<<"${body:-null}" 2>/dev/null || echo "$body")" >>"$FAKE_STATE/curl.log"
+
+if [[ -e $FAKE_STATE/down ]]; then
+  echo "curl: (7) Failed to connect" >&2
+  exit 7
+fi
+
+# Print the body, then the status code the way -w '\n%{http_code}' does.
+respond() {
+  printf '%s' "$2"
+  [[ -z $write_out ]] || printf '\n%s' "$1"
+}
+
+set_state() {
+  jq --arg m "$1" --arg s "$2" '(.data[] | select(.id == $m) | .status.value) = $s' "$models" >"$models.tmp"
+  mv "$models.tmp" "$models"
+}
+
+case "$method $path" in
+"GET /health" | "GET /api/version") exit 0 ;;
+esac
+
+if [[ -n ${FAKE_API_KEY_FILE:-} && $token != "$(<"$FAKE_API_KEY_FILE")" ]]; then
+  respond 401 '{"error":{"message":"Invalid API Key"}}'
+  exit 0
+fi
+
+case "$method $path" in
+"GET /models") respond 200 "$(<"$models")" ;;
+"POST /models/load")
+  model=$(jq -r .model <<<"$body")
+  state=$(jq -r --arg m "$model" '.data[] | select(.id == $m) | .status.value' "$models")
+  case $state in
+  "") respond 400 '{"error":{"message":"model not found"}}' ;;
+  loaded | loading | sleeping) respond 400 '{"error":{"message":"model is already running"}}' ;;
+  *)
+    set_state "$model" "${FAKE_LOAD_RESULT:-loaded}"
+    respond 200 '{"success":true}'
+    ;;
+  esac
+  ;;
+"POST /models/unload")
+  set_state "$(jq -r .model <<<"$body")" unloaded
+  respond 200 '{"success":true}'
+  ;;
+*) respond 404 '{"error":{"message":"not found"}}' ;;
+esac

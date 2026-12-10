@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#
+# Fake lsof: a port counts as taken when it is listed in FAKE_BUSY_PORTS.
+port=""
+for arg in "$@"; do
+  [[ $arg == -iTCP:* ]] && port=${arg#-iTCP:}
+done
+[[ " ${FAKE_BUSY_PORTS:-} " == *" $port "* ]]

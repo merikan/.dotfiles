@@ -3,7 +3,3 @@
 #
 # Included from mise.toml via [task_config] includes; task names are top-level here
 # (no "tasks." prefix).
-
-[test]
-description = "run the bats tests for the repo's task scripts"
-run = "bats --recursive etc/mise/tests"

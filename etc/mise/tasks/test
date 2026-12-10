@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+
+#MISE description="run the bats tests, for all tasks or the given ones"
+#USAGE arg "[task]" var=#true help="Task (llm:load) or group (llm) to test; default: all"
+#USAGE flag "-l --list" help="List the tasks and groups that have tests"
+#USAGE complete "task" run="\"$(git rev-parse --show-toplevel)/etc/mise/tasks/test\" --list"
+set -euo pipefail
+
+# shellcheck source-path=SCRIPTDIR/../../../config/mise/lib source=common.sh
+source "$(dirname "${BASH_SOURCE[0]}")/../../../config/mise/lib/common.sh"
+
+# Tests mirror the task names: llm:load -> etc/mise/tests/llm/load.bats, and a group such as
+# llm -> etc/mise/tests/llm/ (every test file below it).
+TESTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../tests" && pwd)"
+TASKS=()
+LIST=false
+
+usage() {
+  cat <<USAGE
+  Usage: mise run test [options] [task ...]
+
+  Run the bats tests in $TESTS_DIR.
+  Without arguments, run them all.
+
+  Arguments:
+    task          Task name (llm:load, agents:skills:update) or group (llm, agents:skills)
+
+  Options:
+    -l, --list    List the tasks and groups that have tests.
+    -h, --help    Show this help message.
+
+USAGE
+}
+
+parse_args() {
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -l | --list)
+      LIST=true
+      shift 1
+      ;;
+    -*)
+      error "Unknown option: $1"
+      usage >&2
+      exit 1
+      ;;
+    *)
+      TASKS+=("$1")
+      shift 1
+      ;;
+    esac
+  done
+}
+
+prereq() {
+  local tools=("bats" "find")
+  for tool in "${tools[@]}"; do
+    command -v "$tool" >/dev/null 2>&1 ||
+      die "Required tool not found: $tool"
+  done
+}
+
+# -----------------------------------------------------------------------------
+# Print every task and group that has tests, one per line, sorted.
+#
+# @global TESTS_DIR
+# @return  names (stdout)
+# -----------------------------------------------------------------------------
+list_tests() {
+  {
+    find "$TESTS_DIR" -mindepth 1 -type d -not -name fakes -not -path '*/fakes/*'
+    find "$TESTS_DIR" -type f -name '*.bats' | sed 's/\.bats$//'
+  } | sed "s|^$TESTS_DIR/||; s|/|:|g" | sort
+}
+
+# -----------------------------------------------------------------------------
+# Map a task or group name to its test file or directory.
+#
+# @param name  Task or group name
+# @global TESTS_DIR
+# @return      path (stdout)
+# -----------------------------------------------------------------------------
+test_path() {
+  local name="$1" path
+  [[ "$name" =~ ^[A-Za-z0-9_-]+(:[A-Za-z0-9_-]+)*$ ]] || die "not a task name: $name"
+  path="$TESTS_DIR/${name//://}"
+  if [[ -f "$path.bats" ]]; then
+    echo "$path.bats"
+  elif [[ -d "$path" && "$name" != *fakes* ]]; then
+    echo "$path"
+  else
+    die "no tests for '$name', run with --list to see which tasks have tests"
+  fi
+}
+
+# -----------------------------------------------------------------------------
+# Run the tests of the given tasks, or all tests.
+#
+# @global TASKS, TESTS_DIR
+# -----------------------------------------------------------------------------
+run_tests() {
+  local paths=() name path
+  if [[ ${#TASKS[@]} -eq 0 ]]; then
+    paths=("$TESTS_DIR")
+  else
+    for name in "${TASKS[@]}"; do
+      path="$(test_path "$name")" # separate assignment so set -e stops on an unknown name
+      paths+=("$path")
+    done
+  fi
+  exec bats --recursive "${paths[@]}"
+}
+
+main() {
+  parse_args "$@"
+  if $LIST; then
+    list_tests
+    exit 0
+  fi
+  prereq
+  run_tests
+}
+
+main "$@"

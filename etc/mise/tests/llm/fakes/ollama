@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+#
+# Fake ollama: "serve" records its settings and stays alive until killed; "ps" prints a table.
+case $1 in
+serve)
+  exec 3>&- # bats waits for fd 3; a background engine must not hold it
+  env | grep '^OLLAMA_' | sort >"$FAKE_STATE/ollama.env"
+  exec sleep 600
+  ;;
+ps)
+  echo "NAME          ID     SIZE"
+  echo "gemma4:12b    abc    9 GB    (OLLAMA_HOST=$OLLAMA_HOST)"
+  ;;
+*)
+  echo "fake ollama: unsupported command $1" >&2
+  exit 1
+  ;;
+esac

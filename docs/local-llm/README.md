@@ -261,7 +261,10 @@ Every task has `-h` when run directly (`~/.config/mise/tasks/llm/<task> -h`; thr
 `mise run llm:<task> --help`). `pull`, `unload` and `stop` also take `-n`/`--dry-run` to show what
 they would do. The scripts follow the same structure as `release.sh`: `usage`, `parse_args`,
 `prereq`, documented functions and `main`, with shared helpers in `config/mise/lib/common.sh`
-(output, errors) and `config/mise/lib/llm.sh` (paths, engines, API).
+(output, errors) and `config/mise/lib/llm.sh` (paths, engines, API). Tests live in
+`etc/mise/tests/llm/`, one file per task. From the dotfiles repo, `mise run test llm` runs them all
+and `mise run test llm:load` one task (`mise run test --list` shows the names). They use fake engines,
+so nothing is downloaded or started.
 
 ## Adding or updating a model
 

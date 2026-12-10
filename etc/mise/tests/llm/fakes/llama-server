@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+#
+# Fake llama-server: records its arguments and stays alive until killed.
+exec 3>&- # bats waits for fd 3; a background engine must not hold it
+echo "$*" >>"$FAKE_STATE/llama-server.args"
+exec sleep 600
