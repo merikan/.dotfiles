@@ -161,4 +161,10 @@ return {
       { "<leader>cP", ft = "markdown", "<cmd>MarkdownPreviewToggle<cr>", desc = "Markdown Preview (in browser)" },
     },
   },
+  -- Neovim markdown previewer using mddog
+  -- https://github.com/nawfalmrouyan/mddog-preview.nvim
+  {
+    "zhiim/mdd.nvim",
+    cmd = { "MddPreview", "MddClose", "MddToggle", "MddSyncToggle", "MddRedraw" },
+  },
 }
