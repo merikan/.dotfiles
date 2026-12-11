@@ -383,7 +383,13 @@ command -v pyenv >/dev/null 2>&1 && {
 command -v mise >/dev/null 2>&1 && {
   source <(mise completion zsh)
   eval "$(mise activate zsh)"
-  # mm (see ~/.aliases): complete global task names, then files for extra args
+  # mm/mr task args: mise's completer reads $BUFFER and expands aliases, so
+  # alias the function name to `mise run` for the duration of the call
+  _mise_run_args() {
+    aliases[$words[1]]='mise run'
+    { _mise } always { unalias $words[1] }
+  }
+  # mm (see ~/.aliases): complete global task names, then mise's own completion for task args
   _mm() {
     local -a tasks
     local line name desc
@@ -394,11 +400,11 @@ command -v mise >/dev/null 2>&1 && {
       done
       _describe -t tasks 'global task' tasks
     else
-      _files
+      _mise_run_args
     fi
   }
   compdef _mm mm
-  # mr (see ~/.aliases): complete project task names, then files for extra args
+  # mr (see ~/.aliases): complete project task names, then mise's own completion for task args
   _mr() {
     local -a tasks
     local line name desc
@@ -409,12 +415,11 @@ command -v mise >/dev/null 2>&1 && {
       done
       _describe -t tasks 'project task' tasks
     else
-      _files
+      _mise_run_args
     fi
   }
   compdef _mr mr
 }
-
 # fnox https://github.com/jdx/fnox
 command -v fnox >/dev/null 2>&1 && {
   eval "$(fnox activate zsh)"
