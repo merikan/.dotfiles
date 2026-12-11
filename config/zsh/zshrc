@@ -378,47 +378,36 @@ command -v python3 >/dev/null 2>&1 && {
 command -v pyenv >/dev/null 2>&1 && {
 
 }
-
 # mise
 command -v mise >/dev/null 2>&1 && {
   source <(mise completion zsh)
   eval "$(mise activate zsh)"
-  # mm/mr task args: mise's completer reads $BUFFER and expands aliases, so
+  # mr is a plain alias (see ~/.aliases): zsh completes it like `mise run`
+  # mm/mrp task args: mise's completer reads $BUFFER and expands aliases, so
   # alias the function name to `mise run` for the duration of the call
   _mise_run_args() {
     aliases[$words[1]]='mise run'
     { _mise } always { unalias $words[1] }
   }
-  # mm (see ~/.aliases): complete global task names, then mise's own completion for task args
-  _mm() {
+  # complete task names from `mise tasks ls <flag>`, then mise's own
+  # completion for task args; $1 = ls flag, $2 = description
+  _mise_scoped_tasks() {
     local -a tasks
     local line name desc
     if (( CURRENT == 2 )); then
-      for line in ${(f)"$(mise tasks ls --global --no-header 2>/dev/null)"}; do
+      for line in ${(f)"$(mise tasks ls $1 --no-header 2>/dev/null)"}; do
         read -r name desc <<<"$line"
         tasks+=("${name//:/\\:}:$desc")
       done
-      _describe -t tasks 'global task' tasks
+      _describe -t tasks "$2" tasks
     else
       _mise_run_args
     fi
   }
+  _mm() { _mise_scoped_tasks --global 'global task' }
+  _mrp() { _mise_scoped_tasks --no-global 'project task' }
   compdef _mm mm
-  # mr (see ~/.aliases): complete project task names, then mise's own completion for task args
-  _mr() {
-    local -a tasks
-    local line name desc
-    if (( CURRENT == 2 )); then
-      for line in ${(f)"$(mise tasks ls --no-global --no-header 2>/dev/null)"}; do
-        read -r name desc <<<"$line"
-        tasks+=("${name//:/\\:}:$desc")
-      done
-      _describe -t tasks 'project task' tasks
-    else
-      _mise_run_args
-    fi
-  }
-  compdef _mr mr
+  compdef _mrp mrp
 }
 # fnox https://github.com/jdx/fnox
 command -v fnox >/dev/null 2>&1 && {

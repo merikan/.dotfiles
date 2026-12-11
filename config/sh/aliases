@@ -128,10 +128,13 @@ alias psme='pstree -p $$'
 
 # mise
 alias m='mise'
-# local tasks only in the picker: mise rejects --no-global together with a task
-# name, so only pass it when no task is given
-unalias mr 2>/dev/null
-mr() { if [ $# -gt 0 ]; then mise run "$@"; else mise run --no-global; fi; }
+# all tasks; a plain alias so zsh completes it like `mise run` out of the box
+unset -f mr 2>/dev/null
+alias mr='mise run'
+# project tasks only in the picker: mise rejects --no-global together with a
+# task name, so only pass it when no task is given (completion: _mrp in zshrc)
+unalias mrp 2>/dev/null
+mrp() { if [ $# -gt 0 ]; then mise run "$@"; else mise run --no-global; fi; }
 # global tasks only (config/mise/tasks.toml): ignore project configs, like tt
 # a function, not an alias, so zsh can complete it with global tasks only (see
 # _mm in zshrc); mise's own completer breaks on the leading env assignment
