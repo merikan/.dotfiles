@@ -25,10 +25,10 @@ keybinds {
       // add back some bindings
       bind "Ctrl a" { SwitchToMode "Tmux"; }
       bind "Alt f" { ToggleFloatingPanes; }
-      bind "Alt h" { MoveFocus "Left"; }
-      bind "Alt j" { MoveFocus "Down"; }
-      bind "Alt k" { MoveFocus "Up"; }
-      bind "Alt l" { MoveFocus "Right"; }
+      bind "Ctrl Alt h" { MoveFocus "Left"; }
+      bind "Ctrl Alt j" { MoveFocus "Down"; }
+      bind "Ctrl Alt k" { MoveFocus "Up"; }
+      bind "Ctrl Alt l" { MoveFocus "Right"; }
 
     }
     tmux clear-defaults=true {
