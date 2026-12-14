@@ -10,6 +10,7 @@ local o = vim.opt
 o.clipboard:prepend { "unnamed", "unnamedplus" } -- use system buffer (cross-platform)
 o.fileencoding = "utf-8" -- the encoding written to a file
 o.mouse = "a" -- allow the mouse to be used in neovim
+vim.g.autoformat = false -- LazyVim: no format on save (format manually with <leader>cf)
 
 --------------------------------------------------------------------------------
 -- Display
