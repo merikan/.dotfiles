@@ -26,17 +26,18 @@ hs.hotkey.bindSpec({ hyper, "y" }, hs.toggleConsole)
 -- reload config
 hs.hotkey.bindSpec({ hyper, "r" }, hs.reload)
 
-local function moveWindowToDisplay(d)
-  return function()
-    local displays = hs.screen.allScreens()
-    local win = hs.window.focusedWindow()
-    win:moveToScreen(displays[d], false, true)
-  end
-end
-
-hs.hotkey.bind(hyper, "1", moveWindowToDisplay(1))
-hs.hotkey.bind(hyper, "2", moveWindowToDisplay(2))
-hs.hotkey.bind(hyper, "3", moveWindowToDisplay(3))
+-- Disabled: OmniWM manages windows (see config/omniwm/NOTES.md)
+-- local function moveWindowToDisplay(d)
+--   return function()
+--     local displays = hs.screen.allScreens()
+--     local win = hs.window.focusedWindow()
+--     win:moveToScreen(displays[d], false, true)
+--   end
+-- end
+--
+-- hs.hotkey.bind(hyper, "1", moveWindowToDisplay(1))
+-- hs.hotkey.bind(hyper, "2", moveWindowToDisplay(2))
+-- hs.hotkey.bind(hyper, "3", moveWindowToDisplay(3))
 
 --- ==============================================================================  ---
 --- Spoons
@@ -67,18 +68,19 @@ hs.hotkey.bind(hyper, "z", function()
   hs.caffeinate.systemSleep()
 end)
 
+-- Disabled: OmniWM manages windows (see config/omniwm/NOTES.md)
 -- http://www.hammerspoon.org/Spoons/MiroWindowsManager.html
-Install:andUse("MiroWindowsManager",
-                {
-                  hotkeys = {
-                    left =       { hyper, "h" },
-                    down =       { hyper, "j" },
-                    up =         { hyper, "k" },
-                    right =      { hyper, "l" },
-                    fullscreen = { hyper, "u" }
-                  }
-                }
-)
+-- Install:andUse("MiroWindowsManager",
+--                 {
+--                   hotkeys = {
+--                     left =       { hyper, "h" },
+--                     down =       { hyper, "j" },
+--                     up =         { hyper, "k" },
+--                     right =      { hyper, "l" },
+--                     fullscreen = { hyper, "u" }
+--                   }
+--                 }
+-- )
 
 -- local EnhancedSpaces = hs.loadSpoon('EnhancedSpaces')
 -- EnhancedSpaces:new({

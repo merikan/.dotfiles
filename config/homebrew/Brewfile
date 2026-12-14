@@ -384,6 +384,7 @@ brew "FelixKratz/formulae/borders", trusted: true, restart_service: :changed # a
 brew "felixkratz/formulae/sketchybar", trusted: true # macOS status bar
 cask "jackielii/tap/skhd-zig", trusted: true        # simple hotkey daemon for macos
 cask "nikitabobko/tap/aerospace", trusted: true     # tiling window manager
+cask "omniwm"                                       # tiling window manager
 cask "bettercmdtab"                                 # awesome keyboard window switcher for Mac
 cask "karabiner-elements"                           # keyboard customizer for macOS
 cask "tonisives/tap/ovim", trusted: true            # system wide vim mode
