@@ -17,13 +17,14 @@ map("n", "gp", "[v`]", { desc = "Reselect pasted text" })
 map("i", "<A-d>", "<Esc>yypi", { desc = "Duplicate line(s)" })
 map("n", "<A-d>", "<Esc>yyp", { desc = "Duplicate line(s)" })
 map("v", "<A-d>", "oYPgv<Esc>gv=gv", { desc = "Duplicate line(s)" })
--- move line(s) with Alt+Shift+jk
-map("n", "<A-S-j>", ":m .+1<CR>==", { desc = "Move line(s) down" })
-map("n", "<A-S-k>", ":m .-2<CR>==", { desc = "Move line(s) up" })
-map("i", "<A-S-j>", "<Esc>:m .+1<CR>==gi", { desc = "Move line(s) down" })
-map("i", "<A-S-k>", "<Esc>:m .-2<CR>==gi", { desc = "Move line(s) up" })
-map("v", "<A-S-j>", ":m '>+1<CR>gv=gv", { desc = "Move line(s) down" })
-map("v", "<A-S-k>", ":m '<-2<CR>gv=gv", { desc = "Move line(s) up" })
+-- move selected line(s) with J/K in visual mode (OmniWM takes Alt+jk and Alt+Shift+jk system-wide)
+map("x", "J", ":m '>+1<CR>gv=gv", { desc = "Move line(s) down", silent = true })
+map("x", "K", ":m '<-2<CR>gv=gv", { desc = "Move line(s) up", silent = true })
+-- remove LazyVim's Alt+j/k move-line mappings, which OmniWM makes unreachable
+for _, mode in ipairs { "n", "i", "v" } do
+  pcall(vim.keymap.del, mode, "<A-j>")
+  pcall(vim.keymap.del, mode, "<A-k>")
+end
 
 -- Save without formatting
 map("n", "<A-s>", "<cmd>noautocmd w<CR>", { desc = "Save without formatting" })
@@ -78,14 +79,16 @@ wk.add {
   { "<leader>c?c", "<cmd>ConformInfo<cr>", desc = "Conform" },
   { "<leader>c?l", linters, desc = "Linter(s)" },
   { "<leader>c?L", "<cmd>LspInfo<CR>", desc = "Lsp Info" },
-  }
+}
 
 -- k9s
 if vim.fn.executable("k9s") == 1 then
   vim.keymap.set("n", "<leader>k9", function()
     Snacks.terminal("k9s")
   end, { desc = "K9s (kubernetes)" })
-end--------------------------------------------------------------------------------
+end
+
+--------------------------------------------------------------------------------
 -- TUI applications
 --------------------------------------------------------------------------------
 
