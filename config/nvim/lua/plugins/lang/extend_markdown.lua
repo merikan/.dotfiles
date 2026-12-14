@@ -68,7 +68,24 @@ return {
   {
     "SCJangra/table-nvim",
     ft = "markdown",
-    opts = {},
+    opts = {
+      -- keep only cell navigation (Tab / Shift-Tab)
+      mappings = {
+        next = "<TAB>",
+        prev = "<S-TAB>",
+        insert_row_up = false,
+        insert_row_down = false,
+        move_row_up = false,
+        move_row_down = false,
+        insert_column_left = false,
+        insert_column_right = false,
+        move_column_left = false,
+        move_column_right = false,
+        insert_table = false,
+        insert_table_alt = false,
+        delete_column = false,
+      },
+    },
   },
   -- Markdown-based Neovim todo plugin
   -- https://github.com/bngarren/checkmate.nvim
