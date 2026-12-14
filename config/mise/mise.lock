@@ -93,7 +93,7 @@ url = "https://github.com/editorconfig-checker/editorconfig-checker/releases/dow
 url_api = "https://api.github.com/repos/editorconfig-checker/editorconfig-checker/releases/assets/574675794"
 
 [[tools."github:jyjeanne/okf-rs"]]
-version = "0.8.0"
+version = "0.9.0"
 backend = "github:jyjeanne/okf-rs"
 unsupported_platforms = [
     "linux-arm64",
@@ -101,78 +101,78 @@ unsupported_platforms = [
 ]
 
 [tools."github:jyjeanne/okf-rs"."platforms.linux-x64"]
-checksum = "sha256:f044c6f2d5986c4fb46674a4433b5ded7b64c8443ebbd41834748e00feb9ad02"
+checksum = "sha256:6fb63590fc7686a853db987b2554fd1fc8acfb6570e220cead10dc09fc81d012"
 checksum_source = "mise-versions"
-url = "https://github.com/jyjeanne/okf-rs/releases/download/0.8.0/okf-rs-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/790985219"
+url = "https://github.com/jyjeanne/okf-rs/releases/download/v0.9.0/okf-rs-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/849577665"
 
 [tools."github:jyjeanne/okf-rs"."platforms.linux-x64-musl"]
-checksum = "sha256:f59e6fc26a63d3b0546c39a1b0e09bb86b6015c69338d582706ede499376247e"
+checksum = "sha256:71c59e3a75076246b2edb18430476b2068a67824864a039bb188ad6de54b866f"
 checksum_source = "mise-versions"
-url = "https://github.com/jyjeanne/okf-rs/releases/download/0.8.0/okf-rs-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/790985211"
+url = "https://github.com/jyjeanne/okf-rs/releases/download/v0.9.0/okf-rs-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/849577663"
 
 [tools."github:jyjeanne/okf-rs"."platforms.macos-arm64"]
-checksum = "sha256:c4f49d78c9e9fb21f2aa1d650dd1a66976747c48eb2499f7f6eedb8e423ba32d"
-url = "https://github.com/jyjeanne/okf-rs/releases/download/0.8.0/okf-rs-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/790985210"
+checksum = "sha256:2cad39ee2c1ad0af67d4bccea885ce7a65768c297066b52098977e5d3573b9cf"
+url = "https://github.com/jyjeanne/okf-rs/releases/download/v0.9.0/okf-rs-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/849577664"
 
 [tools."github:jyjeanne/okf-rs"."platforms.macos-x64"]
-checksum = "sha256:76b014125a1f0d5ec1d224807318d31f799d0d60170b4ebb3261118c61b16e8e"
+checksum = "sha256:f9c74bdabe17aac1fb9bf3e2abbcc8a984da7f7042a5b7a82f0153ef56028210"
 checksum_source = "mise-versions"
-url = "https://github.com/jyjeanne/okf-rs/releases/download/0.8.0/okf-rs-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/790985221"
+url = "https://github.com/jyjeanne/okf-rs/releases/download/v0.9.0/okf-rs-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/849577667"
 
 [tools."github:jyjeanne/okf-rs"."platforms.windows-x64"]
-checksum = "sha256:5e520b275d344dd031384b89a8174719bc1860433c7498a75390cbaba654f3a3"
+checksum = "sha256:b1d085fc69831abf639ae315e20deb2fbc76349ad94ec834f8cd2fcbfd937e8b"
 checksum_source = "mise-versions"
-url = "https://github.com/jyjeanne/okf-rs/releases/download/0.8.0/okf-rs-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/790985215"
+url = "https://github.com/jyjeanne/okf-rs/releases/download/v0.9.0/okf-rs-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/jyjeanne/okf-rs/releases/assets/849577659"
 
 [[tools.gradle]]
-version = "9.9.3"
+version = "9.9.4"
 backend = "aqua:gradle/gradle"
 
 [tools.gradle."platforms.linux-arm64"]
-checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
+checksum = "sha256:b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.4/gradle-9.9.4-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/860595845"
 
 [tools.gradle."platforms.linux-arm64-musl"]
-checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
+checksum = "sha256:b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.4/gradle-9.9.4-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/860595845"
 
 [tools.gradle."platforms.linux-x64"]
-checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
+checksum = "sha256:b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.4/gradle-9.9.4-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/860595845"
 
 [tools.gradle."platforms.linux-x64-musl"]
-checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
+checksum = "sha256:b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.4/gradle-9.9.4-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/860595845"
 
 [tools.gradle."platforms.macos-arm64"]
-checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
+checksum = "sha256:b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.4/gradle-9.9.4-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/860595845"
 
 [tools.gradle."platforms.macos-x64"]
-checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
+checksum = "sha256:b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.4/gradle-9.9.4-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/860595845"
 
 [tools.gradle."platforms.windows-x64"]
-checksum = "sha256:4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b"
+checksum = "sha256:b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
 checksum_source = "mise-versions"
-url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.3/gradle-9.9.3-bin.zip"
-url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/800784930"
+url = "https://github.com/gradle/gradle-distributions/releases/download/v9.9.4/gradle-9.9.4-bin.zip"
+url_api = "https://api.github.com/repos/gradle/gradle-distributions/releases/assets/860595845"
 
 [[tools.java]]
 version = "27.0.1.1+4"
@@ -294,81 +294,81 @@ url = "https://github.com/kscripting/kscript/releases/download/v4.2.3/kscript-4.
 url_api = "https://api.github.com/repos/kscripting/kscript/releases/assets/118125337"
 
 [[tools.maven]]
-version = "3.10.2"
+version = "3.10.3"
 backend = "aqua:apache/maven"
 
 [tools.maven."platforms.linux-arm64"]
-checksum = "sha512:57d2db6b37e7582119137ade544557bba741b29e62109ef81539a2bdfd6d0e641fdd5d8edb014af1816d0510deac6fac8f347433b3a1aa36316ba85aa77b8119"
-url = "https://archive.apache.org/dist/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz"
+checksum = "sha512:7d3df2acfb4fd2a6e0e2bd19509e336484cc7c205e6c26bdba4cf5656a6513ee64d97e8de0350eb484b8e905c9b4b0058b9a14086293fed788599b593a3c16ff"
+url = "https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
 
 [tools.maven."platforms.linux-arm64-musl"]
-checksum = "sha512:57d2db6b37e7582119137ade544557bba741b29e62109ef81539a2bdfd6d0e641fdd5d8edb014af1816d0510deac6fac8f347433b3a1aa36316ba85aa77b8119"
-url = "https://archive.apache.org/dist/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz"
+checksum = "sha512:7d3df2acfb4fd2a6e0e2bd19509e336484cc7c205e6c26bdba4cf5656a6513ee64d97e8de0350eb484b8e905c9b4b0058b9a14086293fed788599b593a3c16ff"
+url = "https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
 
 [tools.maven."platforms.linux-x64"]
-checksum = "sha512:57d2db6b37e7582119137ade544557bba741b29e62109ef81539a2bdfd6d0e641fdd5d8edb014af1816d0510deac6fac8f347433b3a1aa36316ba85aa77b8119"
-url = "https://archive.apache.org/dist/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz"
+checksum = "sha512:7d3df2acfb4fd2a6e0e2bd19509e336484cc7c205e6c26bdba4cf5656a6513ee64d97e8de0350eb484b8e905c9b4b0058b9a14086293fed788599b593a3c16ff"
+url = "https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
 
 [tools.maven."platforms.linux-x64-musl"]
-checksum = "sha512:57d2db6b37e7582119137ade544557bba741b29e62109ef81539a2bdfd6d0e641fdd5d8edb014af1816d0510deac6fac8f347433b3a1aa36316ba85aa77b8119"
-url = "https://archive.apache.org/dist/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz"
+checksum = "sha512:7d3df2acfb4fd2a6e0e2bd19509e336484cc7c205e6c26bdba4cf5656a6513ee64d97e8de0350eb484b8e905c9b4b0058b9a14086293fed788599b593a3c16ff"
+url = "https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
 
 [tools.maven."platforms.macos-arm64"]
-checksum = "sha512:57d2db6b37e7582119137ade544557bba741b29e62109ef81539a2bdfd6d0e641fdd5d8edb014af1816d0510deac6fac8f347433b3a1aa36316ba85aa77b8119"
-url = "https://archive.apache.org/dist/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz"
+checksum = "sha512:7d3df2acfb4fd2a6e0e2bd19509e336484cc7c205e6c26bdba4cf5656a6513ee64d97e8de0350eb484b8e905c9b4b0058b9a14086293fed788599b593a3c16ff"
+url = "https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
 
 [tools.maven."platforms.macos-x64"]
-checksum = "sha512:57d2db6b37e7582119137ade544557bba741b29e62109ef81539a2bdfd6d0e641fdd5d8edb014af1816d0510deac6fac8f347433b3a1aa36316ba85aa77b8119"
-url = "https://archive.apache.org/dist/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz"
+checksum = "sha512:7d3df2acfb4fd2a6e0e2bd19509e336484cc7c205e6c26bdba4cf5656a6513ee64d97e8de0350eb484b8e905c9b4b0058b9a14086293fed788599b593a3c16ff"
+url = "https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
 
 [tools.maven."platforms.windows-x64"]
-checksum = "sha512:57d2db6b37e7582119137ade544557bba741b29e62109ef81539a2bdfd6d0e641fdd5d8edb014af1816d0510deac6fac8f347433b3a1aa36316ba85aa77b8119"
-url = "https://archive.apache.org/dist/maven/maven-3/3.10.2/binaries/apache-maven-3.10.2-bin.tar.gz"
+checksum = "sha512:7d3df2acfb4fd2a6e0e2bd19509e336484cc7c205e6c26bdba4cf5656a6513ee64d97e8de0350eb484b8e905c9b4b0058b9a14086293fed788599b593a3c16ff"
+url = "https://archive.apache.org/dist/maven/maven-3/3.10.3/binaries/apache-maven-3.10.3-bin.tar.gz"
 
 [[tools.micronaut]]
-version = "5.2.8"
+version = "5.2.9"
 backend = "github:micronaut-projects/micronaut-starter"
 
 [tools.micronaut."platforms.linux-arm64"]
-checksum = "sha256:d98643184db44ddce8a0521310f6c7a6da3a57fd3b20e2453f3b4827db92d49b"
+checksum = "sha256:f3a5417425170ec201336ad95f5483b129d1d6799f8419eba133a19cbb694669"
 checksum_source = "mise-versions"
-url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.8/micronaut-cli-5.2.8.zip"
-url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/786736634"
+url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.9/micronaut-cli-5.2.9.zip"
+url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/864424706"
 
 [tools.micronaut."platforms.linux-arm64-musl"]
-checksum = "sha256:d98643184db44ddce8a0521310f6c7a6da3a57fd3b20e2453f3b4827db92d49b"
+checksum = "sha256:f3a5417425170ec201336ad95f5483b129d1d6799f8419eba133a19cbb694669"
 checksum_source = "mise-versions"
-url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.8/micronaut-cli-5.2.8.zip"
-url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/786736634"
+url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.9/micronaut-cli-5.2.9.zip"
+url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/864424706"
 
 [tools.micronaut."platforms.linux-x64"]
-checksum = "sha256:285006caf1b6a5e9b7199450c508c96ba0147c989aa8c92833058d39048e1e42"
+checksum = "sha256:d83a70a5cd6a86fc865cb38023e008882c162920c94de7926d420308b2c838c4"
 checksum_source = "mise-versions"
-url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.8/mn-linux-amd64-v5.2.8.zip"
-url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/786824120"
+url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.9/mn-linux-amd64-v5.2.9.zip"
+url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/864481510"
 
 [tools.micronaut."platforms.linux-x64-musl"]
-checksum = "sha256:285006caf1b6a5e9b7199450c508c96ba0147c989aa8c92833058d39048e1e42"
+checksum = "sha256:d83a70a5cd6a86fc865cb38023e008882c162920c94de7926d420308b2c838c4"
 checksum_source = "mise-versions"
-url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.8/mn-linux-amd64-v5.2.8.zip"
-url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/786824120"
+url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.9/mn-linux-amd64-v5.2.9.zip"
+url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/864481510"
 
 [tools.micronaut."platforms.macos-arm64"]
-checksum = "sha256:5bc75b38633c817454d1dcc980b5a76450205c7f4b032e58cfa5c0b0124c7721"
-url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.8/mn-darwin-aarch64-v5.2.8.zip"
-url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/786801658"
+checksum = "sha256:f1051c754fcbcd7c85caf640d8f8546f6b7f4567264105c103971affa634a772"
+url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.9/mn-darwin-aarch64-v5.2.9.zip"
+url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/864585300"
 
 [tools.micronaut."platforms.macos-x64"]
-checksum = "sha256:62fd0efac4dacdf3ec251597ac8039fc7a51625a64625b2e7eb1b5dc236a50c1"
+checksum = "sha256:0deda5c7cd5d7473411194e5ae8c671c88e73cc78a9f8fa3502d29f4f049c8f1"
 checksum_source = "mise-versions"
-url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.8/mn-darwin-amd64-v5.2.8.zip"
-url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/786854047"
+url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.9/mn-darwin-amd64-v5.2.9.zip"
+url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/864480796"
 
 [tools.micronaut."platforms.windows-x64"]
-checksum = "sha256:2c68c29a4da486815ab9b36a0ef945a6a5128af2d1ade298aeb3763f046875f5"
+checksum = "sha256:3d85eaecff9474f92728cbfc121cdd107904e3f9c86a6e421fb40ba22e7ef566"
 checksum_source = "mise-versions"
-url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.8/mn-win-amd64-v5.2.8.zip"
-url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/786834206"
+url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v5.2.9/mn-win-amd64-v5.2.9.zip"
+url_api = "https://api.github.com/repos/micronaut-projects/micronaut-starter/releases/assets/864486872"
 
 [[tools.spring-boot]]
 version = "4.2.0"
