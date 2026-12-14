@@ -31,8 +31,7 @@ My `Tmux` mode is more like `Normal` mode in `Vim`. My first try in `Zellij` was
   - and more
 - Using `gruvbox-dark-focused` theme (`themes/gruvbox-dark-focused.kdl`)
   - a copy of the built-in `gruvbox-dark` theme (Zellij v0.45.1), since Zellij can't override parts of a theme
-  - orange frame on the focused `Pane` in `Normal` and `Locked` mode, so it's easy to spot
-  - yellow frame on the focused `Pane` in all other modes (`Tmux`, `Pane`, `Resize`, etc.)
+  - yellow frame on the focused `Pane` in all modes, so it's easy to spot
   - changed lines are marked with `// changed:` comments
 - Changed `default` layout.
   - moved down tab bar

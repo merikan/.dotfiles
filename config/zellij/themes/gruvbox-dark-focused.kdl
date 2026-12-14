@@ -1,4 +1,4 @@
-// gruvbox-dark (zellij v0.45.1 built-in) with an orange frame on the focused pane and a yellow frame in non-normal modes
+// gruvbox-dark (zellij v0.45.1 built-in) with a yellow frame on the focused pane in all modes
 themes {
     gruvbox-dark-focused {
         text_unselected {
@@ -74,7 +74,7 @@ themes {
             emphasis_3 177 98 134
         }
         frame_selected {
-            base 254 128 25 // changed: bright_orange #fe8019 (was 152 151 26)
+            base 250 189 47 // changed: bright_yellow #fabd2f (was 152 151 26)
             background 0
             emphasis_0 214 93 14
             emphasis_1 104 157 106
