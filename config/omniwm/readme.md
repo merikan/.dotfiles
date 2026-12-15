@@ -20,6 +20,25 @@ I stay as close to OmniWM's defaults as I can. `settings.luau` holds only the se
 - Command palette searches windows, commands and menus. Apps and files go through Tinycast (`Cmd Space`)
 - `Ctrl Opt` plus a letter is left free for terminal apps, apart from `f`, `r` and `m`. Zellij uses `Ctrl Opt h/j/k/l`
 
+## Layouts
+
+Each workspace uses one of two layouts. `Opt Shift Space` switches the active workspace between them.
+
+### niri (scrolling columns, the default)
+
+Think of the workspace as a filmstrip. Each frame is a container, and the strip scrolls sideways as focus moves.
+
+- On a horizontal display, containers are columns side by side. On a vertical display the strip flips to rows that scroll up and down.
+- A container holds one window, several stacked windows, or several windows as tabs with one visible at a time. A tabbed container gets a tab rail along its leading edge.
+- Moving focus slides the view to the focused container. Other windows keep their size instead of shrinking to fit.
+- `Opt h/l` moves across containers on the strip, `Opt j/k` between windows in a column. Add `Shift` to move the window instead of focus.
+- When a column gets crowded, tab it (`Opt t`) so related windows stay in one container instead of stretching the strip.
+- Containers keep their size even when there is free space on the strip. Cycle presets with `Opt .`/`Opt ,` or go full width with `Opt Shift f`.
+
+### dwindle (split tree)
+
+A binary split tree, like Hyprland's dwindle. Each new window splits an existing tile, so all windows fit on screen without scrolling. Good for a fixed set of windows on one screen. niri is better for keeping windows at a comfortable size and scrolling through them.
+
 ## Key bindings
 
 A selection. The full keymap is under [Default keymap](#default-keymap-omniwm).
@@ -45,7 +64,13 @@ A selection. The full keymap is under [Default keymap](#default-keymap-omniwm).
 - `Opt .`, `Opt ,` - Cycle column width
 - `Opt -`, `Opt =` - Shrink/grow column
 - `Opt Shift f` - Toggle full-width column
+- `Ctrl Opt f` - Expand column to fill the free width
+- `Opt Shift -`, `Opt Shift =` - Shrink/grow window height in its column
+- `Ctrl Opt r` - Reset window height
+- `Opt Shift b` - Balance sizes
 - `Opt Return` - Toggle fullscreen
+
+In `niri` a window's width is its column's width, so resize a window's width with the column keys above and its height with `Opt Shift -`/`=`.
 
 ### Other
 
