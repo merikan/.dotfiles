@@ -46,7 +46,8 @@ local settings: OmniWMSettings = {
 
     -- OmniWM uses ONLY the hotkeys listed here when this table is present:
     -- every key we want must be listed, defaults included. Changed from the
-    -- defaults: focus.*, move.*, toggleWorkspaceLayout, toggleOverview, toggleQuakeTerminal. See readme.md.
+    -- defaults: focus.*, move.*, toggleWorkspaceLayout, toggleOverview, toggleQuakeTerminal,
+    -- toggleFocusedWindowFloating. See readme.md.
     hotkeys = {
         { id = "switchWorkspace.0", binding = "Option+1" },
         { id = "moveToWorkspace.0", binding = "Option+Shift+1" },
@@ -140,6 +141,7 @@ local settings: OmniWMSettings = {
         { id = "openMenuAnywhere", binding = "Control+Option+M" },
         { id = "toggleQuakeTerminal", binding = "Option+Escape" }, -- backtick key sends Esc on my keyboard
         { id = "toggleWorkspaceLayout", binding = "Option+Shift+Space" }, -- Opt+Shift+L is move.right
+        { id = "toggleFocusedWindowFloating", binding = "Option+F" }, -- unassigned by default
         { id = "toggleOverview", binding = "Option+Shift+O" },
     },
 

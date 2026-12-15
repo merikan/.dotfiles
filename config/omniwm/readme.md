@@ -75,6 +75,7 @@ In `niri` a window's width is its column's width, so resize a window's width wit
 ### Other
 
 - `Ctrl Opt Space` - Command palette
+- `Opt f` - Float/unfloat window (no default key)
 - `Opt Esc` - Quake terminal
 - `Opt Cmd z`, `Opt Cmd Shift z` - Undo/redo layout change
 
@@ -92,6 +93,7 @@ In `niri` a window's width is its column's width, so resize a window's width wit
 | overview.enabled             | unverified       | true                    | Needed for the overview. Default not confirmed                                             |
 | toggleQuakeTerminal          | Opt+` (unverified) | Opt+Esc               | Backtick key sends Esc on the Ultimate Hacking Keyboard. Same physical key. Works in 0.9.5 |
 | toggleWorkspaceLayout        | Opt+Shift+L      | Opt+Shift+Space         | Opt+Shift+L is taken by move.right                                                         |
+| toggleFocusedWindowFloating  | unassigned       | Opt+F                   | No default key; the command palette was the only way                                       |
 
 OmniWM allows one binding per action id and refuses to load a file with duplicates, so the hjkl keys replace the default arrows for focus and move. The `hotkeys` table has to list the full keymap, because any default left out is unbound.
 
@@ -148,4 +150,4 @@ Source: `Sources/OmniWM/Core/Input/ActionCatalog+*.swift` on the `main` branch o
 
 These come from our old `settings.luau`, so they are probably the defaults: focusMonitorNext Ctrl+Cmd+Tab, focusMonitorLast Ctrl+Cmd+`. toggleFullscreen Opt+Return and the overview on Opt+Shift+O both work (tested in 0.9.5).
 
-Unassigned by default: scratchpads, monitor moves, the dwindle-only actions and consume/expel.
+Unassigned by default: toggleFocusedWindowFloating, toggleFloatingFocus, scratchpads, monitor moves, the dwindle-only actions and consume/expel.
