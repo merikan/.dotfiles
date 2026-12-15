@@ -26,7 +26,8 @@ hs.hotkey.bindSpec({ hyper, "y" }, hs.toggleConsole)
 -- reload config
 hs.hotkey.bindSpec({ hyper, "r" }, hs.reload)
 
--- Disabled: OmniWM manages windows (see config/omniwm/NOTES.md)
+-- Disabled: OmniWM manages windows. To move a window to the laptop screen,
+-- send it to workspace 6 or 7 (Opt+Shift+6/7)
 -- local function moveWindowToDisplay(d)
 --   return function()
 --     local displays = hs.screen.allScreens()
@@ -68,7 +69,7 @@ hs.hotkey.bind(hyper, "z", function()
   hs.caffeinate.systemSleep()
 end)
 
--- Disabled: OmniWM manages windows (see config/omniwm/NOTES.md)
+-- Disabled: OmniWM tiles and sizes windows, and these hotkeys would fight it
 -- http://www.hammerspoon.org/Spoons/MiroWindowsManager.html
 -- Install:andUse("MiroWindowsManager",
 --                 {
@@ -87,5 +88,13 @@ end)
 --   mSpaces = { '1', '2', '3', '4', '5' }, -- default { '1', '2', '3' }
 --   startmSpace = '2', -- default 2
 -- })
+
+--- ==============================================================================  ---
+--- OmniWM cheat sheet (Opt+?): shows the "Key bindings" section of the OmniWM readme
+--- ==============================================================================  ---
+local omniwmCheatSheet = require("omniwm_cheatsheet")
+
+-- Opt+? (Option+Shift+/), the key OmniWM leaves free for this
+hs.hotkey.bind({ "alt", "shift" }, "/", omniwmCheatSheet.toggle)
 
 hs.notify.show("Hammerspoon", "Configuration (re)loaded", '')

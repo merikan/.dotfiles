@@ -41,7 +41,7 @@ A binary split tree, like Hyprland's dwindle. Each new window splits an existing
 
 ## Key bindings
 
-A selection. The full keymap is under [Default keymap](#default-keymap-omniwm).
+A selection. The full keymap is under [Default keymap](#default-keymap-omniwm). `Opt ?` shows this section as a cheat sheet: Hammerspoon reads it from this file, so keep to `###` headings and `- ` bullets.
 
 ### Focus and move (changed from defaults)
 
@@ -75,6 +75,7 @@ In `niri` a window's width is its column's width, so resize a window's width wit
 ### Other
 
 - `Ctrl Opt Space` - Command palette
+- `Opt ?` - Cheat sheet of this Key bindings section (Hammerspoon). `Esc` closes it
 - `Opt f` - Float/unfloat window (no default key)
 - `Opt Esc` - Quake terminal
 - `Opt Cmd z`, `Opt Cmd Shift z` - Undo/redo layout change

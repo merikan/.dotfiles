@@ -108,6 +108,7 @@
     ~/.config/go-task/Taskfile.yaml: config/go-task/Taskfile.yaml
     # hammerspoon
     ~/.hammerspoon/init.lua: config/hammerspoon/init.lua
+    ~/.hammerspoon/omniwm_cheatsheet.lua: config/hammerspoon/omniwm_cheatsheet.lua
     ~/.hammerspoon/Spoons/SpoonInstall.spoon: config/hammerspoon/Spoons/SpoonInstall.spoon
     ~/.config/hk:
         path: config/hk/*
