@@ -4,12 +4,11 @@ My [OmniWM](https://github.com/OmniNull/OmniWM) setup. OmniWM is a tiling window
 
 ## Intro
 
-I stay as close to OmniWM's defaults as I can. `settings.luau` holds only the settings I changed, and OmniWM's defaults cover everything else. [NOTES.md](./NOTES.md) lists each change, why I made it, and the full default keymap.
+I stay as close to OmniWM's defaults as I can. `settings.luau` holds only the settings I changed, and OmniWM's defaults cover everything else. Each change and the reason for it is listed under [Deviations from defaults](#deviations-from-defaults).
 
 ## Files
 
 - `settings.luau` - my changes to the defaults, linked to `~/.config/omniwm` by dotbot
-- `NOTES.md` - decisions, the default keymap and open questions
 
 ## Features
 
@@ -23,7 +22,7 @@ I stay as close to OmniWM's defaults as I can. `settings.luau` holds only the se
 
 ## Key bindings
 
-A selection. The full keymap is in [NOTES.md](./NOTES.md).
+A selection. The full keymap is under [Default keymap](#default-keymap-omniwm).
 
 ### Focus and move (changed from defaults)
 
@@ -53,3 +52,75 @@ A selection. The full keymap is in [NOTES.md](./NOTES.md).
 - `Ctrl Opt Space` - Command palette
 - `Opt Esc` - Quake terminal
 - `Opt Cmd z`, `Opt Cmd Shift z` - Undo/redo layout change
+
+## Deviations from defaults
+
+| Action                       | Default          | Ours                    | Why                                                                                        |
+| ---------------------------- | ---------------- | ----------------------- | ------------------------------------------------------------------------------------------ |
+| focus.left/down/up/right     | Opt+arrows       | Opt+h/j/k/l             | Vim muscle memory, one modifier. Neovim Alt j/k (LazyVim move line) no longer reach Neovim. Works in 0.9.5 |
+| move.left/down/up/right      | Opt+Shift+arrows | Opt+Shift+h/j/k/l       | Two modifiers at most. Opt+Cmd+Shift was awkward to press. Works in 0.9.5                  |
+| commandPalette.searchedModes | all              | windows, commands, menu | Tinycast covers apps and files                                                             |
+| workspaceBar.accentColor     | blue             | gruvbox orange #fe8019  | Gruvbox. Yellow #fabd2f (the Zellij frame color) tried and rolled back, kept commented     |
+| workspaceBar.textColor       | default          | gruvbox fg #ebdbb2      | Gruvbox, readable on the menu bar                                                          |
+| borders.color                | default          | gruvbox orange #fe8019  | Gruvbox, matches the bar accent. Yellow #fabd2f tried and rolled back, kept commented      |
+| toggleOverview               | unverified       | Opt+Shift+O             | Carried over from the previous config. Works in 0.9.5                                      |
+| overview.enabled             | unverified       | true                    | Needed for the overview. Default not confirmed                                             |
+| toggleQuakeTerminal          | Opt+` (unverified) | Opt+Esc               | Backtick key sends Esc on the Ultimate Hacking Keyboard. Same physical key. Works in 0.9.5 |
+| toggleWorkspaceLayout        | Opt+Shift+L      | Opt+Shift+Space         | Opt+Shift+L is taken by move.right                                                         |
+
+OmniWM allows one binding per action id and refuses to load a file with duplicates, so the hjkl keys replace the default arrows for focus and move. The `hotkeys` table has to list the full keymap, because any default left out is unbound.
+
+## Default keymap (OmniWM)
+
+Source: `Sources/OmniWM/Core/Input/ActionCatalog+*.swift` on the `main` branch of github.com/OmniNull/OmniWM, read 2026-12-14. The installed version is 0.9.5. I haven't checked that `main` matches 0.9.5.
+
+### Focus
+
+| Action                   | Key                |
+| ------------------------ | ------------------ |
+| focus.left/right/up/down | Opt+arrows         |
+| focusPrevious            | Opt+Tab            |
+| focusColumnFirst / Last  | Opt+Home / Opt+End |
+| focusColumn.0-8          | Ctrl+Opt+1-9       |
+| openCommandPalette       | Ctrl+Opt+Space     |
+| openMenuAnywhere         | Ctrl+Opt+M         |
+
+### Workspaces
+
+| Action                               | Key                        |
+| ------------------------------------ | -------------------------- |
+| switchWorkspace.0-8                  | Opt+1-9                    |
+| moveToWorkspace.0-8                  | Opt+Shift+1-9              |
+| workspaceBackAndForth                | Ctrl+Opt+Tab               |
+| moveWindowToWorkspaceUp / Down       | Ctrl+Opt+Shift+Up / Down   |
+| moveColumnToWorkspaceUp / Down       | Ctrl+Opt+Shift+PgUp / PgDn |
+| toggleWorkspaceLayout (niri/dwindle) | Opt+Shift+L                |
+
+### Moving windows and columns
+
+| Action                   | Key                         |
+| ------------------------ | --------------------------- |
+| move.left/right/up/down  | Opt+Shift+arrows            |
+| moveColumn.left / right  | Ctrl+Opt+Shift+Left / Right |
+| moveColumnToFirst / Last | Ctrl+Opt+Home / End         |
+| toggleColumnTabbed       | Opt+T                       |
+
+### Sizing
+
+| Action                                   | Key                         |
+| ---------------------------------------- | --------------------------- |
+| cycleSizeForward / Backward              | Opt+. / Opt+,               |
+| resizeContainerPrimarySpan shrink / grow | Opt+- / Opt+=               |
+| resizeWindowSecondarySpan shrink / grow  | Opt+Shift+- / Opt+Shift+=   |
+| toggleContainerFullPrimarySpan           | Opt+Shift+F                 |
+| expandContainerToAvailablePrimarySpan    | Ctrl+Opt+F                  |
+| resetWindowSecondarySpan                 | Ctrl+Opt+R                  |
+| balanceSizes                             | Opt+Shift+B                 |
+| undo / redo                              | Opt+Cmd+Z / Opt+Cmd+Shift+Z |
+| raiseAllFloatingWindows                  | Opt+Shift+R                 |
+
+### Not verified from source
+
+These come from our old `settings.luau`, so they are probably the defaults: focusMonitorNext Ctrl+Cmd+Tab, focusMonitorLast Ctrl+Cmd+`. toggleFullscreen Opt+Return and the overview on Opt+Shift+O both work (tested in 0.9.5).
+
+Unassigned by default: scratchpads, monitor moves, the dwindle-only actions and consume/expel.

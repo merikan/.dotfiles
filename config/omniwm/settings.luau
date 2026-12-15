@@ -1,6 +1,6 @@
 --!strict
 -- Only deviations from OmniWM's defaults live here. Every deviation and the
--- reason for it is in NOTES.md, next to this file.
+-- reason for it is in readme.md, next to this file.
 local settings: OmniWMSettings = {
     appRules = {
         -- Pinned to the laptop workspaces (6 and 7 sit on the secondary monitor). ForAllWindows:
@@ -46,7 +46,7 @@ local settings: OmniWMSettings = {
 
     -- OmniWM uses ONLY the hotkeys listed here when this table is present:
     -- every key we want must be listed, defaults included. Changed from the
-    -- defaults: focus.*, move.*, toggleWorkspaceLayout, toggleOverview, toggleQuakeTerminal. See NOTES.md.
+    -- defaults: focus.*, move.*, toggleWorkspaceLayout, toggleOverview, toggleQuakeTerminal. See readme.md.
     hotkeys = {
         { id = "switchWorkspace.0", binding = "Option+1" },
         { id = "moveToWorkspace.0", binding = "Option+Shift+1" },
