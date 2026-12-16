@@ -90,6 +90,7 @@ In `niri` a window's width is its column's width, so resize a window's width wit
 | workspaceBar.accentColor     | blue             | gruvbox orange #fe8019  | Gruvbox. Yellow #fabd2f (the Zellij frame color) tried and rolled back, kept commented     |
 | workspaceBar.textColor       | default          | gruvbox fg #ebdbb2      | Gruvbox, readable on the menu bar                                                          |
 | borders.color                | default          | gruvbox orange #fe8019  | Gruvbox, matches the bar accent. Yellow #fabd2f tried and rolled back, kept commented      |
+| borders.floatingColor        | normal border    | gruvbox aqua #8ec07c    | Tells a focused floating window apart from tiled ones                                      |
 | toggleOverview               | unverified       | Opt+Shift+O             | Carried over from the previous config. Works in 0.9.5                                      |
 | overview.enabled             | unverified       | true                    | Needed for the overview. Default not confirmed                                             |
 | toggleQuakeTerminal          | Opt+` (unverified) | Opt+Esc               | Backtick key sends Esc on the Ultimate Hacking Keyboard. Same physical key. Works in 0.9.5 |

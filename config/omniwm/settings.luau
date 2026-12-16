@@ -27,6 +27,8 @@ local settings: OmniWMSettings = {
     borders = {
         color = { red = 254 / 255, green = 128 / 255, blue = 25 / 255, alpha = 1 }, -- bright_orange #fe8019
         -- color = { red = 250 / 255, green = 189 / 255, blue = 47 / 255, alpha = 1 }, -- alternative: bright_yellow #fabd2f (Zellij frame)
+        -- Focused floating window, so it stands out from tiled ones
+        floatingColor = { red = 142 / 255, green = 192 / 255, blue = 124 / 255, alpha = 1 }, -- bright_aqua #8ec07c
     },
 
     -- Default not confirmed; the previous config had it on
