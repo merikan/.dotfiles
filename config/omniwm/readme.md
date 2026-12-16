@@ -34,11 +34,39 @@ Think of the workspace as a filmstrip. Each frame is a container, and the strip 
 - Moving focus slides the view to the focused container. Other windows keep their size instead of shrinking to fit.
 - `Opt h/l` moves across containers on the strip, `Opt j/k` between windows in a column. Add `Shift` to move the window instead of focus.
 - When a column gets crowded, tab it (`Opt t`) so related windows stay in one container instead of stretching the strip.
-- Containers keep their size even when there is free space on the strip. Cycle presets with `Opt .`/`Opt ,` or go full width with `Opt Shift f`.
+- Containers keep their size even when there is free space on the strip. Cycle presets with `Opt .`/`Opt ,` or go full width with `Opt w`.
 
 ### dwindle (split tree)
 
 A binary split tree, like Hyprland's dwindle. Each new window splits an existing tile, so all windows fit on screen without scrolling. Good for a fixed set of windows on one screen. niri is better for keeping windows at a comfortable size and scrolling through them.
+
+### Fullscreen
+
+OmniWM has three actions that look like fullscreen:
+
+| Action | Key | What it does |
+| --- | --- | --- |
+| Toggle OmniWM Fullscreen | `Opt Return` | The window fills the monitor but stays on its workspace and under OmniWM, so workspace switching, the bar and the keys keep working. Press again to put it back in the layout |
+| Toggle Native Fullscreen | `Opt Shift Return` (unassigned by default) | macOS fullscreen, like the green title-bar button. The window moves to its own macOS Space, outside OmniWM's layout and workspaces |
+| Toggle Container Full Primary Span | `Opt w` | Not real fullscreen: in niri the column becomes as wide as the screen, with the menu bar, gaps and the other columns still on the strip. Press again for the previous width |
+
+#### Which one to use
+
+`Opt Return` (OmniWM fullscreen) is the everyday one:
+
+- Focus on one window: writing, reading a long doc, a big diff, a terminal session
+- A quick zoom in: press it, look, press it again to drop back into the column layout
+- Everything keeps working: `Opt 1-9`, the workspace bar, `Opt h/l`, the quake terminal, floating windows on top
+
+`Opt Shift Return` (native fullscreen) is for apps that need it:
+
+- Video and presentations. Players and Keynote/PowerPoint expect real fullscreen, and some only hide their controls or menu bar in native mode
+- Apps with their own fullscreen mode, like a browser's distraction-free view, games or some video-call layouts
+- The cost: the window moves to its own macOS Space, outside OmniWM. The workspace keys won't bring it back. Swipe, use Mission Control, or press `Opt Shift Return` again
+
+`Opt w` (full-width column) is the in-between for working wide for a while. It keeps the strip, so `Opt h/l` still scrolls to the neighbouring columns, and the menu bar and gaps stay.
+
+In short: `Opt w` for wider for a while, `Opt Return` for only this window, `Opt Shift Return` when the app wants real fullscreen. `Ctrl Opt f` is different again: it widens the column into the free space left on the screen, without pushing other columns off.
 
 ## Key bindings
 
@@ -64,12 +92,13 @@ A selection. The full keymap is under [Default keymap](#default-keymap-omniwm). 
 - `Opt t` - Toggle tabbed column
 - `Opt .`, `Opt ,` - Cycle column width
 - `Opt -`, `Opt =` - Shrink/grow column
-- `Opt Shift f` - Toggle full-width column
+- `Opt w` - Toggle full-width column
 - `Ctrl Opt f` - Expand column to fill the free width
 - `Opt Shift -`, `Opt Shift =` - Shrink/grow window height in its column
 - `Ctrl Opt r` - Reset window height
 - `Opt Shift b` - Balance sizes
 - `Opt Return` - Toggle fullscreen
+- `Opt Shift Return` - Toggle native macOS fullscreen
 
 In `niri` a window's width is its column's width, so resize a window's width with the column keys above and its height with `Opt Shift -`/`=`.
 
@@ -96,6 +125,8 @@ In `niri` a window's width is its column's width, so resize a window's width wit
 | toggleQuakeTerminal          | Opt+` (unverified) | Opt+Esc               | Backtick key sends Esc on the Ultimate Hacking Keyboard. Same physical key. Works in 0.9.5 |
 | toggleWorkspaceLayout        | Opt+Shift+L      | Opt+Shift+Space         | Opt+Shift+L is taken by move.right                                                         |
 | toggleFocusedWindowFloating  | unassigned       | Opt+F                   | No default key; the command palette was the only way                                       |
+| toggleNativeFullscreen       | unassigned       | Opt+Shift+Return        | No default key. Shift + the OmniWM fullscreen key                                          |
+| toggleContainerFullPrimarySpan | Opt+Shift+F    | Opt+W                   | One modifier. Opt+U (my first pick) is the umlaut dead key on the ABC layout and would block ä/ö |
 
 OmniWM allows one binding per action id and refuses to load a file with duplicates, so the hjkl keys replace the default arrows for focus and move. The `hotkeys` table has to list the full keymap, because any default left out is unbound.
 

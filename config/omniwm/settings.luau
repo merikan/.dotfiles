@@ -49,7 +49,7 @@ local settings: OmniWMSettings = {
     -- OmniWM uses ONLY the hotkeys listed here when this table is present:
     -- every key we want must be listed, defaults included. Changed from the
     -- defaults: focus.*, move.*, toggleWorkspaceLayout, toggleOverview, toggleQuakeTerminal,
-    -- toggleFocusedWindowFloating. See readme.md.
+    -- toggleFocusedWindowFloating, toggleNativeFullscreen, toggleContainerFullPrimarySpan. See readme.md.
     hotkeys = {
         { id = "switchWorkspace.0", binding = "Option+1" },
         { id = "moveToWorkspace.0", binding = "Option+Shift+1" },
@@ -86,6 +86,7 @@ local settings: OmniWMSettings = {
         { id = "focusMonitorNext", binding = "Control+Command+Tab" },
         { id = "focusMonitorLast", binding = "Control+Command+Grave" },
         { id = "toggleFullscreen", binding = "Option+Return" },
+        { id = "toggleNativeFullscreen", binding = "Option+Shift+Return" }, -- unassigned by default
         { id = "moveColumn.left", binding = "Control+Option+Shift+Left Arrow" },
         { id = "moveColumn.right", binding = "Control+Option+Shift+Right Arrow" },
         { id = "moveColumnToFirst", binding = "Control+Option+Home" },
@@ -104,7 +105,7 @@ local settings: OmniWMSettings = {
         { id = "focusColumn.8", binding = "Control+Option+9" },
         { id = "cycleSizeForward", binding = "Option+Period" },
         { id = "cycleSizeBackward", binding = "Option+Comma" },
-        { id = "toggleContainerFullPrimarySpan", binding = "Option+Shift+F" },
+        { id = "toggleContainerFullPrimarySpan", binding = "Option+W" }, -- default Opt+Shift+F
         { id = "expandContainerToAvailablePrimarySpan", binding = "Control+Option+F" },
         { id = "resetWindowSecondarySpan", binding = "Control+Option+R" },
         { id = "resizeContainerPrimarySpan.shrink", binding = "Option+Minus" },
