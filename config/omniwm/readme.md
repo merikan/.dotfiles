@@ -2,6 +2,10 @@
 
 My [OmniWM](https://github.com/OmniNull/OmniWM) setup. OmniWM is a tiling window manager for macOS with scrolling columns (`niri`) and a split tree (`dwindle`). It replaces AeroSpace, SketchyBar and JankyBorders for me.
 
+![My OmniWM desktop: workspace bar, a niri strip with Neovim and a browser, orange focus border](screenshot.png)
+
+This is how my screen looks, with `niri` as the default layout: Neovim in Ghostty and a browser sit in two columns side by side. The colors are Gruvbox, the same as in Zellij. The focused window has an orange frame, so it's easy to find. In the workspace bar, the active workspace (here 5) has the same orange frame, and each workspace shows the app icons of its windows. Workspaces 6 and 7 are missing from the bar because they live on the laptop screen.
+
 ## Intro
 
 I stay as close to OmniWM's defaults as I can. `settings.luau` holds only the settings I changed, and OmniWM's defaults cover everything else. Each change and the reason for it is listed under [Deviations from defaults](#deviations-from-defaults).
@@ -67,6 +71,10 @@ OmniWM has three actions that look like fullscreen:
 `Opt w` (full-width column) is the in-between for working wide for a while. It keeps the strip, so `Opt h/l` still scrolls to the neighbouring columns, and the menu bar and gaps stay.
 
 In short: `Opt w` for wider for a while, `Opt Return` for only this window, `Opt Shift Return` when the app wants real fullscreen. `Ctrl Opt f` is different again: it widens the column into the free space left on the screen, without pushing other columns off.
+
+## Learn the keys
+
+The [OmniWM playground](https://omniwm.app/playground/) on OmniWM's home site is a great way to learn the keys. Quit OmniWM on the laptop first: while it runs, it takes the key bindings and the playground never gets them.
 
 ## Key bindings
 
