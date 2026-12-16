@@ -148,12 +148,9 @@ local settings: OmniWMSettings = {
     },
 
     -- Replaces SketchyBar
+    -- Bar colors are in shell/shell.luau: the shell profile ignores them here
     workspaceBar = {
         enabled = true,
-        -- Gruvbox
-        accentColor = { red = 254 / 255, green = 128 / 255, blue = 25 / 255, alpha = 1 }, -- bright_orange #fe8019
-        -- accentColor = { red = 250 / 255, green = 189 / 255, blue = 47 / 255, alpha = 1 }, -- alternative: bright_yellow #fabd2f (Zellij frame)
-        textColor = { red = 235 / 255, green = 219 / 255, blue = 178 / 255, alpha = 1 }, -- fg #ebdbb2
     },
 
     -- Laptop + one external display: external is main, 6 and 7 sit on the laptop

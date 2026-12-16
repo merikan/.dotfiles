@@ -9,6 +9,7 @@ I stay as close to OmniWM's defaults as I can. `settings.luau` holds only the se
 ## Files
 
 - `settings.luau` - my changes to the defaults, linked to `~/.config/omniwm` by dotbot
+- `shell/shell.luau` - workspace bar accent color, linked to `~/.config/omniwm/shell/` (only the file: OmniWM keeps its own files in that folder)
 
 ## Features
 
@@ -87,8 +88,7 @@ In `niri` a window's width is its column's width, so resize a window's width wit
 | focus.left/down/up/right     | Opt+arrows       | Opt+h/j/k/l             | Vim muscle memory, one modifier. Neovim Alt j/k (LazyVim move line) no longer reach Neovim. Works in 0.9.5 |
 | move.left/down/up/right      | Opt+Shift+arrows | Opt+Shift+h/j/k/l       | Two modifiers at most. Opt+Cmd+Shift was awkward to press. Works in 0.9.5                  |
 | commandPalette.searchedModes | all              | windows, commands, menu | Tinycast covers apps and files                                                             |
-| workspaceBar.accentColor     | blue             | gruvbox orange #fe8019  | Gruvbox. Yellow #fabd2f (the Zellij frame color) tried and rolled back, kept commented     |
-| workspaceBar.textColor       | default          | gruvbox fg #ebdbb2      | Gruvbox, readable on the menu bar                                                          |
+| shell: workspaceBar.accentColor | macOS accent (light blue) | gruvbox orange #fe8019 | Active workspace frame and number were hard to see. Yellow #fabd2f tried and rolled back, kept commented. In `shell/shell.luau`: the shell profile ignores `settings.luau`'s bar colors |
 | borders.color                | default          | gruvbox orange #fe8019  | Gruvbox, matches the bar accent. Yellow #fabd2f tried and rolled back, kept commented      |
 | borders.floatingColor        | normal border    | gruvbox aqua #8ec07c    | Tells a focused floating window apart from tiled ones                                      |
 | toggleOverview               | unverified       | Opt+Shift+O             | Carried over from the previous config. Works in 0.9.5                                      |

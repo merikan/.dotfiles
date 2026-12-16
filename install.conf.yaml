@@ -176,9 +176,12 @@
     # omp (oh-my-pi): only the local model config, the rest of ~/.omp is runtime state
     ~/.omp/agent/models.yml: config/omp/models.yml
     # omniwm
-    ~/.config/omniwm:
-        path: config/omniwm/*
-        glob: true
+    # Files, not a glob: config/omniwm/shell/ must not become a link, OmniWM keeps
+    # its own files there (shell/default/ and others). readme.md is read by the
+    # Hammerspoon cheat sheet
+    ~/.config/omniwm/settings.luau: config/omniwm/settings.luau
+    ~/.config/omniwm/readme.md: config/omniwm/readme.md
+    ~/.config/omniwm/shell/shell.luau: config/omniwm/shell/shell.luau
     # opencode
     ~/.config/opencode:
         path: config/opencode/*
