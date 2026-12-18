@@ -100,6 +100,8 @@
     ~/.config/git:
         path: config/git/*
         glob: true
+        exclude:
+        - config/git/bin
     # gitui
     ~/.config/gitui/key_bindings.ron: config/gitui/key_bindings.ron
     # golang
@@ -267,6 +269,12 @@
     ~/.zsh_aliases: config/zsh/zsh_aliases
     ~/.zshenv: config/zsh/zshenv
     ~/.zshrc: config/zsh/zshrc
+
+# git helper scripts
+- link:
+    ~/.local/bin:
+        path: config/git/bin/*
+        glob: true
 
 
 # symlink to all agent harness

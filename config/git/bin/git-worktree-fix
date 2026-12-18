@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Repair the worktrees of a repository that has been moved.
+#
+# Usage: git-worktree-fix [--absolute] [repo-dir]
+#
+#   --absolute  use absolute paths for the links (default: relative)
+#
+# Looks for worktrees under the wt base directory (git config wt.basedir,
+# default ./.wt) and, for each one:
+#   - repairs its links, or
+#   - if git has lost its record (e.g. pruned), reattaches it to the branch
+#     named by its path under the base directory, keeping all files.
+#     Staged changes become unstaged.
+set -euo pipefail
+
+die() { echo "error: $*" >&2; exit 1; }
+
+paths=--relative-paths
+if [[ ${1:-} == --absolute ]]; then
+  paths=--no-relative-paths
+  shift
+fi
+
+cd "${1:-.}"
+[[ -d .git ]] || die "run this in the main checkout (where .git is a directory)"
+
+basedir=$(git config --get wt.basedir || echo ./.wt)
+[[ -d $basedir ]] || die "no worktree directory: $basedir"
+basedir=${basedir%/}
+
+failed=0
+
+reattach() {
+  local wt=$1 branch=${1#"$basedir"/} tmp
+  if ! git show-ref --verify --quiet "refs/heads/$branch"; then
+    echo "skip $wt: no branch named '$branch'" >&2
+    return 1
+  fi
+  tmp=$(mktemp -d)
+  # Creates a fresh record named after the worktree folder.
+  if ! git worktree add --quiet --no-checkout "$tmp/$(basename "$wt")" "$branch"; then
+    rm -rf "$tmp"
+    echo "skip $wt: could not create a record for '$branch'" >&2
+    return 1
+  fi
+  mv "$tmp/$(basename "$wt")/.git" "$wt/.git"
+  rm -rf "$tmp"
+  git worktree repair "$paths" "$wt" 2>/dev/null
+  git -C "$wt" reset --quiet # rebuild the index from HEAD, files untouched
+  echo "reattached $wt -> $branch"
+}
+
+# Each directory holding a .git file is a worktree; don't descend into it.
+while IFS= read -r wt; do
+  if err=$(git worktree repair "$paths" "$wt" 2>&1); then
+    echo "ok $wt"
+  elif [[ $err == *"unable to locate repository"* ]]; then
+    reattach "$wt" || failed=1
+  else
+    echo "failed $wt: $err" >&2
+    failed=1
+  fi
+done < <(find "$basedir" -mindepth 1 -type d -exec test -f {}/.git \; -print -prune)
+
+git worktree list
+exit "$failed"
