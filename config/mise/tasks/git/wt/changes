@@ -1,0 +1,367 @@
+#!/usr/bin/env bash
+
+#MISE description="Show what has changed in a worktree: commits, edits, stashes, artifacts"
+#MISE dir="{{cwd}}"
+
+set -euo pipefail
+shopt -s inherit_errexit
+
+BASE=""
+FETCH=true
+DIFF=false
+TARGET=""
+COLOR=false
+GIT_COLOR="--color=never"
+COMMIT_LIMIT=20
+
+# shellcheck source=SCRIPTDIR/_lib.sh
+source "$(cd "$(dirname "$0")" && pwd)/_lib.sh"
+
+usage() {
+  cat <<EOF
+  Usage: $(basename "$0") [options] [branch|path]
+
+  Show whether a worktree holds any work, and what it is. Defaults to the
+  current worktree; pass a worktree path or the branch checked out in one.
+
+  Sections (each left out when empty):
+    Committed     Commits since the branch forked from base, marked
+                    + only on this branch
+                    = already on base (cherry-picked, rebased or merged)
+                  plus a diffstat. On the base worktree: unpushed commits.
+    Uncommitted   'git status --short' plus a diffstat.
+    Stashes       Stash entries made on this branch.
+    Artifacts     Files in .gitignore.d/, grouped by top-level entry.
+
+  Options:
+    -b, --base REF   Base ref to compare against (default: origin/HEAD, then
+                     origin/main, origin/master, main, master).
+    -d, --diff       Full patches for commits, staged and unstaged changes and
+                     stashes; all commits; every untracked and artifact file.
+                     Shown in git's pager on a terminal.
+    -n, --no-fetch   Do not run 'git fetch --prune' first.
+    -h, --help       Show this help message.
+
+EOF
+}
+
+parse_args() {
+  local positional=()
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -b | --base)
+      [[ $# -ge 2 ]] || die "Option $1 requires an argument."
+      BASE="$2"
+      shift 2
+      ;;
+    -d | --diff)
+      DIFF=true
+      shift 1
+      ;;
+    -n | --no-fetch)
+      FETCH=false
+      shift 1
+      ;;
+    -*)
+      error "Unknown option: $1"
+      usage >&2
+      exit 1
+      ;;
+    *)
+      positional+=("$1")
+      shift 1
+      ;;
+    esac
+  done
+  [[ ${#positional[@]} -le 1 ]] || die "Expected at most one branch or path, got ${#positional[@]}."
+  TARGET="${positional[0]:-}"
+}
+
+# -----------------------------------------------------------------------------
+# Output helpers. Sections are built as strings first, so colors are decided
+# once up front instead of by testing the (captured) stdout.
+# -----------------------------------------------------------------------------
+paint() {
+  if $COLOR; then
+    printf '\033[%sm%s\033[0m' "$1" "$2"
+  else
+    printf '%s' "$2"
+  fi
+}
+heading() { paint "1;36" "$1"; echo; }
+indent() { sed 's/^/  /'; }
+
+# -----------------------------------------------------------------------------
+# Find the worktree to report on.
+#
+# @return  one wt_list line (stdout)
+# -----------------------------------------------------------------------------
+find_worktree() {
+  local wanted_path="" wanted_branch="" lines
+  if [[ -z "$TARGET" ]]; then
+    wanted_path=$(cd "$(git rev-parse --show-toplevel)" && pwd -P)
+  else
+    wanted_branch="$TARGET"
+  fi
+
+  lines=$(wt_list)
+  local path head branch locked prunable
+  while IFS=$'\t' read -r path head branch locked prunable; do
+    if [[ -n "$wanted_branch" && "$branch" == "$wanted_branch" ]]; then
+      printf '%s\t%s\t%s\t%s\t%s\n' "$path" "$head" "$branch" "$locked" "$prunable"
+      return
+    fi
+    if [[ -n "$wanted_path" && -d "$path" && "$(cd "$path" && pwd -P)" == "$wanted_path" ]]; then
+      printf '%s\t%s\t%s\t%s\t%s\n' "$path" "$head" "$branch" "$locked" "$prunable"
+      return
+    fi
+  done <<<"$lines"
+
+  if [[ -n "$wanted_branch" ]]; then
+    error "No worktree has branch '$wanted_branch' checked out, and it is not a directory."
+    echo "Worktree branches:" >&2
+    cut -f3 <<<"$lines" | grep -vxF -- "-" | sed 's/^/  /' >&2 || true
+    exit 1
+  fi
+  die "Not inside a worktree of this repository: $wanted_path"
+}
+
+# -----------------------------------------------------------------------------
+# Print commit lines, newest last, capped at COMMIT_LIMIT unless --diff.
+#
+# @stdin  lines of "<marker> <sha> <subject>"
+# -----------------------------------------------------------------------------
+print_commits() {
+  local lines count
+  lines=$(cat)
+  count=$(grep -c . <<<"$lines" || true)
+  if ! $DIFF && [[ "$count" -gt "$COMMIT_LIMIT" ]]; then
+    echo "… $((count - COMMIT_LIMIT)) earlier commits (use --diff to see all)"
+    lines=$(tail -n "$COMMIT_LIMIT" <<<"$lines")
+  fi
+  local marker sha subject
+  while read -r marker sha subject; do
+    case "$marker" in
+    +) paint "0;32" "+" ;;
+    =) paint "2" "=" ;;
+    esac
+    printf ' %s %s\n' "$(paint "0;33" "$sha")" "$subject"
+  done <<<"$lines"
+}
+
+# -----------------------------------------------------------------------------
+# @param path    worktree path
+# @param head    HEAD sha
+# @param branch  branch name, empty if detached
+# @param base    base ref
+# @param status  status word
+# -----------------------------------------------------------------------------
+section_committed() {
+  local path="$1" head="$2" branch="$3" base="$4" status="$5"
+  local from commits title note=""
+
+  case "$status" in
+  EMPTY)
+    return
+    ;;
+  BASE)
+    local upstream
+    upstream=$(git -C "$path" rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' 2>/dev/null) || return 0
+    from="$upstream"
+    commits=$(git log --reverse --no-merges --format='+ %h %s' "$upstream..$head")
+    title="Unpushed commits (vs $upstream)"
+    ;;
+  MERGED)
+    # The fork point is gone once a branch is merged; the reflog still knows
+    # where the branch was created.
+    from=$(wt_branch_created_at "$branch")
+    if [[ -z "$from" || "$from" == "$head" ]] || ! git merge-base --is-ancestor "$from" "$head"; then
+      heading "Committed"
+      echo "Merged into $base; the branch's own commits are unknown (reflog expired)." | indent
+      return
+    fi
+    commits=$(git log --reverse --no-merges --format='= %h %s' "$from..$head")
+    title="Committed (merged into $base)"
+    ;;
+  *)
+    if ! from=$(git merge-base "$base" "$head"); then
+      heading "Committed"
+      echo "No common history with $base." | indent
+      return
+    fi
+    commits=$(git cherry -v --abbrev=7 "$base" "$head" | sed 's/^-/=/')
+    title="Committed (since forking from $base)"
+    [[ "$status" == "SQUASHED" ]] && note="These commits landed on $base as one squash commit."
+    ;;
+  esac
+
+  [[ -n "$commits" ]] || return 0
+  heading "$title"
+  [[ -n "$note" ]] && echo "$note" | indent
+  print_commits <<<"$commits" | indent
+  echo
+  git diff --stat "$GIT_COLOR" "$from" "$head" | indent
+  if $DIFF; then
+    echo
+    git diff "$GIT_COLOR" "$from" "$head"
+  fi
+}
+
+# -----------------------------------------------------------------------------
+# @param path  worktree path
+# -----------------------------------------------------------------------------
+section_uncommitted() {
+  local path="$1" short color_status="never"
+  $COLOR && color_status="always"
+  local untracked_mode="normal"
+  $DIFF && untracked_mode="all"
+  short=$(git -C "$path" -c color.status="$color_status" status --short --untracked-files="$untracked_mode")
+  [[ -n "$short" ]] || return 0
+
+  heading "Uncommitted"
+  echo "$short" | indent
+  local stat
+  stat=$(git -C "$path" diff --stat "$GIT_COLOR" HEAD)
+  if [[ -n "$stat" ]]; then
+    echo
+    echo "$stat" | indent
+  fi
+  if $DIFF; then
+    local staged unstaged
+    staged=$(git -C "$path" diff "$GIT_COLOR" --cached)
+    unstaged=$(git -C "$path" diff "$GIT_COLOR")
+    if [[ -n "$staged" ]]; then
+      echo
+      paint "1" "Staged:"
+      echo
+      echo "$staged"
+    fi
+    if [[ -n "$unstaged" ]]; then
+      echo
+      paint "1" "Unstaged:"
+      echo
+      echo "$unstaged"
+    fi
+  fi
+}
+
+# -----------------------------------------------------------------------------
+# @param path    worktree path
+# @param branch  branch name, empty if detached
+# -----------------------------------------------------------------------------
+section_stashes() {
+  local path="$1" branch="$2" stashes
+  [[ -n "$branch" ]] || return 0
+  stashes=$(wt_branch_stashes "$branch")
+  [[ -n "$stashes" ]] || return 0
+
+  heading "Stashes"
+  local ref subject first=true
+  while IFS=$'\t' read -r ref subject; do
+    $first || echo
+    first=false
+    printf '  %s  %s\n' "$(paint "0;33" "$ref")" "$subject"
+    if $DIFF; then
+      git -C "$path" stash show -p "$GIT_COLOR" "$ref"
+    else
+      git -C "$path" stash show --stat "$GIT_COLOR" "$ref" | indent | indent
+    fi
+  done <<<"$stashes"
+}
+
+# -----------------------------------------------------------------------------
+# @param path  worktree path
+# -----------------------------------------------------------------------------
+section_artifacts() {
+  local path="$1" dir files
+  dir=$(wt_artifacts_dir "$path") || return 0
+  if ! files=$(find "$dir" -type f 2>/dev/null); then
+    heading "Artifacts (.gitignore.d)"
+    echo "Could not read $dir" | indent
+    return
+  fi
+  [[ -n "$files" ]] || return 0
+
+  heading "Artifacts (.gitignore.d)"
+  if $DIFF; then
+    local file
+    while IFS= read -r file; do
+      echo "${file#"$dir"/}"
+    done <<<"$files" | sort | indent
+    return
+  fi
+  local entry count size
+  while IFS= read -r entry; do
+    count=$(find "$entry" -type f 2>/dev/null | grep -c . || true)
+    [[ "$count" -gt 0 ]] || continue
+    size=$(du -sh "$entry" | cut -f1 | tr -d ' ')
+    [[ -d "$entry" ]] && entry="$entry/"
+    printf '  %-28s %5s %-5s  %6s\n' "${entry#"$dir"/}" "$count" "$([[ "$count" -eq 1 ]] && echo file || echo files)" "$size"
+  done < <(find "$dir" -mindepth 1 -maxdepth 1 | sort)
+}
+
+main() {
+  parse_args "$@"
+  if [[ -n "$TARGET" && -d "$TARGET" ]]; then
+    cd "$TARGET"
+    TARGET=""
+  fi
+  wt_prereq
+  $FETCH && wt_fetch "$BASE"
+
+  local base
+  base=$(wt_resolve_base "$BASE")
+
+  local found path head branch locked prunable
+  found=$(find_worktree)
+  IFS=$'\t' read -r path head branch locked prunable <<<"$found"
+  [[ "$branch" == "-" ]] && branch=""
+  $prunable && die "Worktree directory is missing: $path (see 'wt prune')"
+
+  if [[ -t 1 ]]; then
+    COLOR=true
+    GIT_COLOR="--color=always"
+  fi
+
+  local status flags
+  status=$(wt_classify "$head" "$branch" "$base")
+  flags=$(wt_flags "$path" "$branch" "$head" "$base" "$status")
+  $locked && flags="${flags:+$flags }locked"
+
+  local header committed uncommitted stashes artifacts
+  header=$(
+    printf '%-10s %s\n' "Worktree" "${path/#$HOME/~}"
+    printf '%-10s %s\n' "Branch" "${branch:-(detached at ${head:0:7})}"
+    printf '%-10s %s\n' "Base" "$base"
+    printf '%-10s %s  %s\n' "Status" "$(paint "$(wt_status_color "$status")" "$status")" "${flags:--}"
+  )
+  committed=$(section_committed "$path" "$head" "$branch" "$base" "$status")
+  uncommitted=$(section_uncommitted "$path")
+  stashes=$(section_stashes "$path" "$branch")
+  artifacts=$(section_artifacts "$path")
+
+  local out="$header" section any=false
+  for section in "$committed" "$uncommitted" "$stashes" "$artifacts"; do
+    [[ -n "$section" ]] || continue
+    out+=$'\n\n'"$section"
+    any=true
+  done
+  $any || out+=$'\n\n'"No changes: nothing committed, clean, no stashes, no artifacts."
+
+  if $DIFF && $COLOR; then
+    # A pager that quits early (q in less) closes the pipe; that's not an error.
+    local pager
+    pager=$(git var GIT_PAGER)
+    set +o pipefail
+    printf '%s\n' "$out" | LESS="${LESS-FRX}" LV="${LV--c}" sh -c "$pager"
+    set -o pipefail
+  else
+    printf '%s\n' "$out"
+  fi
+}
+
+main "$@"

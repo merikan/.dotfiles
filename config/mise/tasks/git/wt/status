@@ -1,0 +1,183 @@
+#!/usr/bin/env bash
+
+#MISE description="Show merge status of all git worktrees against the default branch"
+#MISE dir="{{cwd}}"
+
+set -euo pipefail
+
+BASE=""
+MAIN_WORKTREE=""
+FETCH=true
+CURRENT_ONLY=false
+PORCELAIN=false
+
+# shellcheck source=SCRIPTDIR/_lib.sh
+source "$(cd "$(dirname "$0")" && pwd)/_lib.sh"
+
+usage() {
+  cat <<EOF
+  Usage: $(basename "$0") [options]
+
+  Show how each git worktree's branch relates to the base branch,
+  plus local state that would be lost if the worktree were removed.
+
+  Options:
+    -b, --base REF   Base ref to compare against (default: origin/HEAD, then
+                     origin/main, origin/master, main, master).
+    -c, --current    Only report the current worktree.
+    -n, --no-fetch   Do not run 'git fetch --prune' first.
+    -p, --porcelain  Machine-readable output: one tab-separated line per
+                     worktree (status, branch, commits, flags, absolute path),
+                     no header, no colors. Empty fields are '-'.
+    -h, --help       Show this help message.
+
+  Status:
+    BASE       The worktree has the base branch checked out.
+    MERGED     Branch tip is reachable from base (merge commit or fast-forward).
+    PICKED     Every commit has an equivalent on base (rebase merge or cherry-pick).
+    SQUASHED   The branch's combined diff equals one commit on base (squash merge).
+    PARTIAL    Some commits have an equivalent on base, some do not.
+    UNMERGED   None of the branch's commits are on base.
+    EMPTY      Branch has no commits of its own yet.
+    DETACHED   No branch checked out (detached HEAD).
+    PRUNABLE   Worktree directory is missing; see 'git worktree prune'.
+
+  Flags:
+    dirty        Uncommitted changes to tracked files.
+    untracked    Untracked, non-ignored files.
+    stash:N      N stash entries were made on this branch.
+    ahead:N      N commits not pushed to upstream.
+    behind:N     N upstream commits not pulled.
+    no-upstream  Branch has never been pushed.
+    gone         Upstream branch was deleted (often: PR merged).
+    stale:N      Base has N commits since this branch forked (UNMERGED and
+                 PARTIAL only, i.e. it may need a rebase).
+    locked       Worktree is locked.
+    unreadable   'git status' failed in the worktree; local state is unknown.
+    gitignore.d:N
+                 N ignored files in .gitignore.d/ at the worktree root that
+                 removing the worktree would delete; copy what you want to
+                 keep first. '?' means the directory could not be read.
+
+  A worktree is safe to remove when its status is MERGED, PICKED or SQUASHED
+  and it has no dirty, untracked, stash or gitignore.d flags.
+
+EOF
+}
+
+parse_args() {
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -b | --base)
+      [[ $# -ge 2 ]] || die "Option $1 requires an argument."
+      BASE="$2"
+      shift 2
+      ;;
+    -c | --current)
+      CURRENT_ONLY=true
+      shift 1
+      ;;
+    -n | --no-fetch)
+      FETCH=false
+      shift 1
+      ;;
+    -p | --porcelain)
+      PORCELAIN=true
+      shift 1
+      ;;
+    *)
+      error "Unknown argument: $1"
+      usage >&2
+      exit 1
+      ;;
+    esac
+  done
+}
+
+color_status() {
+  local status="$1"
+  if [[ ! -t 1 ]]; then
+    printf '%-9s' "$status"
+    return
+  fi
+  printf '\033[%sm%-9s\033[0m' "$(wt_status_color "$status")" "$status"
+}
+
+print_row() {
+  local path="$1" branch="$2" status="$3" commits="$4" flags="$5"
+  if $PORCELAIN; then
+    printf '%s\t%s\t%s\t%s\t%s\n' "$status" "${branch:--}" "$commits" "${flags:--}" "$path"
+    return
+  fi
+  local display_path
+  if [[ "$path" == "$MAIN_WORKTREE" ]]; then
+    display_path="."
+  elif [[ "$path" == "$MAIN_WORKTREE"/* ]]; then
+    display_path="${path#"$MAIN_WORKTREE"/}"
+  else
+    display_path="${path/#$HOME/~}"
+  fi
+  color_status "$status"
+  printf '  %-28s %7s  %-36s %s\n' "${branch:--}" "$commits" "${flags:--}" "$display_path"
+}
+
+# -----------------------------------------------------------------------------
+# Evaluate and print one worktree.
+# -----------------------------------------------------------------------------
+report_worktree() {
+  local path="$1" head="$2" branch="$3" locked="$4" prunable="$5" base="$6"
+
+  if $prunable; then
+    print_row "$path" "$branch" "PRUNABLE" "-" ""
+    return
+  fi
+
+  local status commits flags
+  status=$(wt_classify "$head" "$branch" "$base")
+
+  if [[ "$status" == "BASE" ]]; then
+    commits="-"
+  else
+    commits=$(git rev-list --count --no-merges "$base..$head")
+  fi
+
+  flags=$(wt_flags "$path" "$branch" "$head" "$base" "$status")
+  $locked && flags="${flags:+$flags }locked"
+
+  print_row "$path" "$branch" "$status" "$commits" "$flags"
+}
+
+main() {
+  parse_args "$@"
+  wt_prereq
+  $FETCH && wt_fetch "$BASE"
+
+  local base
+  base=$(wt_resolve_base "$BASE")
+
+  local current_top
+  current_top=$(git rev-parse --show-toplevel)
+
+  MAIN_WORKTREE=$(git worktree list --porcelain | sed -n '1s/^worktree //p')
+  if ! $PORCELAIN; then
+    [[ -t 1 ]] && printf '\033[1m'
+    printf 'Base: %s    Main worktree: %s\n\n' "$base" "${MAIN_WORKTREE/#$HOME/~}"
+    printf '%-9s  %-28s %7s  %-36s %s\n' "STATUS" "BRANCH" "COMMITS" "FLAGS" "PATH"
+    [[ -t 1 ]] && printf '\033[0m'
+  fi
+
+  local wt_lines path head branch locked prunable
+  wt_lines=$(wt_list)
+  while IFS=$'\t' read -r path head branch locked prunable; do
+    [[ "$branch" == "-" ]] && branch=""
+    if ! $CURRENT_ONLY || [[ "$path" == "$current_top" ]]; then
+      report_worktree "$path" "$head" "$branch" "$locked" "$prunable" "$base"
+    fi
+  done <<<"$wt_lines"
+}
+
+main "$@"

@@ -1,0 +1,200 @@
+#!/usr/bin/env bash
+
+#MISE description="Remove worktrees whose work is already on the default branch (via wt)"
+#MISE dir="{{cwd}}"
+
+set -euo pipefail
+
+DRY_RUN=false
+ASSUME_YES=false
+STATUS_ARGS=()
+
+STATUS_CMD="$(cd "$(dirname "$0")" && pwd)/status"
+
+usage() {
+  cat <<EOF
+  Usage: $(basename "$0") [options]
+
+  Remove worktrees whose work is already on the base branch, then delete
+  their local branches. Worktrees are removed with 'wt remove' so its
+  pre_remove/post_remove hooks still run.
+
+  A worktree is removed when 'git:wt:status' reports it as MERGED, PICKED or
+  SQUASHED and it has no flags other than ahead, behind, no-upstream or gone.
+  So a worktree with files in .gitignore.d/ is kept until you move them.
+  The current worktree is never removed.
+
+  For each worktree:
+    wt remove <path>         (no --force: git still refuses unclean worktrees)
+    git branch -D <branch>   (only if wt remove succeeded; -D because git
+                              can't see PICKED/SQUASHED branches as merged)
+
+  Remote branches are never touched.
+
+  Options:
+    -b, --base REF   Base ref to compare against (passed to git:wt:status).
+    -n, --dry-run    Show what would be removed, change nothing.
+    -y, --yes        Do not ask for confirmation.
+        --no-fetch   Do not run 'git fetch --prune' first.
+    -h, --help       Show this help message.
+
+EOF
+}
+
+info() { echo -e "\033[0;32m[INFO]\033[0m  $1" >&2; }
+warn() { echo -e "\033[1;33m[WARN]\033[0m  $1" >&2; }
+error() { echo -e "\033[0;31m[ERROR]\033[0m $1" >&2; }
+die() {
+  error "$*"
+  exit 1
+}
+
+parse_args() {
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+    -b | --base)
+      [[ $# -ge 2 ]] || die "Option $1 requires an argument."
+      STATUS_ARGS+=(--base "$2")
+      shift 2
+      ;;
+    -n | --dry-run)
+      DRY_RUN=true
+      shift 1
+      ;;
+    -y | --yes)
+      ASSUME_YES=true
+      shift 1
+      ;;
+    --no-fetch)
+      STATUS_ARGS+=(--no-fetch)
+      shift 1
+      ;;
+    *)
+      error "Unknown argument: $1"
+      usage >&2
+      exit 1
+      ;;
+    esac
+  done
+}
+
+prereq() {
+  command -v git >/dev/null 2>&1 || die "Required tool not found: git"
+  command -v wt >/dev/null 2>&1 || die "Required tool not found: wt (https://github.com/timvw/wt)"
+  [[ -x "$STATUS_CMD" ]] || die "git:wt:status not found next to this script: $STATUS_CMD"
+  git rev-parse --git-dir >/dev/null 2>&1 || die "Not inside a git repository."
+}
+
+# -----------------------------------------------------------------------------
+# Allowlist, not denylist: any flag not known to be harmless (including ones
+# added to git:wt:status later) keeps the worktree.
+#
+# @param flags  space separated flags, or '-'
+# @return       0 if every flag is harmless
+# -----------------------------------------------------------------------------
+flags_are_safe() {
+  local flags="$1" flag
+  [[ "$flags" == "-" ]] && return 0
+  for flag in $flags; do
+    case "$flag" in
+    ahead:* | behind:* | no-upstream | gone) ;;
+    *) return 1 ;;
+    esac
+  done
+}
+
+main() {
+  parse_args "$@"
+  prereq
+
+  local status_out
+  status_out=$("$STATUS_CMD" --porcelain "${STATUS_ARGS[@]+"${STATUS_ARGS[@]}"}") ||
+    die "git:wt:status failed."
+
+  local current_top
+  current_top=$(git rev-parse --show-toplevel)
+
+  local remove_paths=() remove_branches=() remove_labels=()
+  local prunable=0
+  local status branch flags path
+  while IFS=$'\t' read -r status branch _ flags path; do
+    [[ -n "$status" ]] || continue
+    case "$status" in
+    MERGED | PICKED | SQUASHED) ;;
+    PRUNABLE)
+      prunable=$((prunable + 1))
+      continue
+      ;;
+    *) continue ;;
+    esac
+
+    if ! flags_are_safe "$flags"; then
+      warn "Keeping $branch ($status, $flags): $path"
+      continue
+    fi
+    if [[ "$path" == "$current_top" ]]; then
+      warn "Keeping $branch ($status): it is the current worktree; run from another one to remove it."
+      continue
+    fi
+
+    remove_paths+=("$path")
+    remove_branches+=("$branch")
+    remove_labels+=("$(printf '%-9s %-28s %s' "$status" "$branch" "${path/#$HOME/~}")")
+  done <<<"$status_out"
+
+  if [[ "$prunable" -gt 0 ]]; then
+    info "$prunable worktree(s) have a missing directory; clean them up with 'wt prune'."
+  fi
+
+  local count=${#remove_paths[@]}
+  if [[ "$count" -eq 0 ]]; then
+    info "Nothing to remove."
+    exit 0
+  fi
+
+  echo "Worktrees and branches to remove:"
+  local i
+  for ((i = 0; i < count; i++)); do
+    printf '  %s\n' "${remove_labels[$i]}"
+  done
+
+  if $DRY_RUN; then
+    info "[DRY-RUN] $count worktree(s) would be removed. No changes were made."
+    exit 0
+  fi
+
+  if ! $ASSUME_YES; then
+    [[ -t 0 ]] || die "Not a terminal; pass --yes to remove without confirmation."
+    local confirm
+    read -rp $'\n'"Remove $count worktree(s) and their branches? [y/N] " confirm
+    if [[ ! "$confirm" =~ ^[Yy]$ ]]; then
+      info "Canceled. Nothing was removed."
+      exit 0
+    fi
+  fi
+
+  local failed=0
+  for ((i = 0; i < count; i++)); do
+    info "wt remove ${remove_paths[$i]}"
+    if ! wt remove "${remove_paths[$i]}"; then
+      error "Failed to remove worktree ${remove_paths[$i]}; keeping branch ${remove_branches[$i]}."
+      failed=$((failed + 1))
+      continue
+    fi
+    if ! git branch -D "${remove_branches[$i]}"; then
+      error "Removed worktree but failed to delete branch ${remove_branches[$i]}."
+      failed=$((failed + 1))
+    fi
+  done
+
+  if [[ "$failed" -gt 0 ]]; then
+    die "$failed of $count worktree(s) could not be fully removed."
+  fi
+  info "Removed $count worktree(s) and their branches."
+}
+
+main "$@"
