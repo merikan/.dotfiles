@@ -38,30 +38,11 @@ return {
     },
   },
   {
-    "brianhuster/live-preview.nvim",
-    dependencies = {
-      -- You can choose one of the following pickers
-      -- 'nvim-telescope/telescope.nvim',
-      -- 'ibhagwan/fzf-lua',
-      -- 'echasnovski/mini.pick',
-      "folke/snacks.nvim",
+    "sammaji/markdown-preview.nvim",
+    keys = {
+      -- { "<leader>cp", false },
+      { "<leader>cp", ft = "markdown", "<cmd>MarkdownPreviewToggle<cr>", desc = "Markdown Preview (in browser)" },
     },
-    keys = function(_)
-      return {
-        {
-          "<leader>cp",
-          function()
-            if require("livepreview").is_running() then
-              vim.cmd.LivePreview("close")
-            else
-              vim.cmd.LivePreview("start")
-            end
-          end,
-          ft = "markdown",
-          desc = "Toggle live preview",
-        },
-      }
-    end,
   },
   -- a markdown table editor
   -- https://github.com/SCJangra/table-nvim
@@ -168,14 +149,6 @@ return {
         "<cmd>RenderMarkdown preview<cr>",
         desc = "Markdown Preview (side by side)",
       },
-    },
-  },
-  {
-    "iamcco/markdown-preview.nvim",
-    enabled = false,
-    keys = {
-      -- { "<leader>cp", false },
-      { "<leader>cP", ft = "markdown", "<cmd>MarkdownPreviewToggle<cr>", desc = "Markdown Preview (in browser)" },
     },
   },
   -- Neovim markdown previewer using mddog
