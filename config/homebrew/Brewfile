@@ -48,6 +48,7 @@ brew "tuios"                                        # a terminal window manager
 brew "tmux"                                         # terminal multiplexer
 
 brew "asciinema"                                    # record and share terminal sessions
+brew "vhs"                                          # write terminal gifs as code
 
 ### ---------------------------------------------------- ###
 ### File & Data Management
