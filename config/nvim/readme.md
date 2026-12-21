@@ -13,6 +13,8 @@ provides the base. This repo only adds, overrides, or disables things on top.
 - Git through lazygit (`<leader>gf` shows the current file's history).
 - `<leader>$` opens a menu for LazyVim/Lazy/Mason housekeeping.
 - `<leader>c?` shows which formatters, linters, and LSP servers are attached.
+- `<C-Space>` / `<BS>` grow and shrink a selection by syntax node (see
+  [Selecting code blocks](#selecting-code-blocks)).
 - I run Neovim inside [Zellij](https://zellij.dev/), which uses `Alt-h/j/k/l`
   to move between panes, so Neovim never gets those keys. LazyVim's
   `<A-j>`/`<A-k>` (move line) don't work there. I use `<A-S-j>`/`<A-S-k>`
@@ -143,6 +145,8 @@ Rows marked *(extended)* ship with LazyVim. I only override their config.
 Turned off in `lua/plugins/disabled.lua`:
 
 - [bufferline.nvim](https://github.com/akinsho/bufferline.nvim)
+- [mini.ai](https://github.com/nvim-mini/mini.ai), replaced by Neovim's
+  built-in text objects (see [Selecting code blocks](#selecting-code-blocks))
 - [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim)
 
 ## Reset
@@ -273,6 +277,44 @@ In my config, blink.cmp takes over `<C-n>`, `<C-p>`, `<C-y>`, and `<C-e>` in
 insert mode and on the `:` line. The `<C-x>` sub-modes still work, e.g.
 `<C-x><C-l>` for whole lines. `/` and `?` search use the built-in `<Tab>`
 completion.
+
+### Selecting code blocks
+
+`<C-Space>` grows the selection to the enclosing treesitter node and `<BS>`
+shrinks it, set in `lua/config/keymaps.lua`. Press `<C-Space>` until the block
+you want is selected, then `d`, `y`, `c` as usual. Buffers without a parser
+fall back to the LSP selection range.
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `<C-Space>` | Normal | Start a selection at the cursor node's parent |
+| `<C-Space>` | Visual | Grow to the parent node (takes a count) |
+| `<BS>` | Visual | Shrink to a child node (takes a count) |
+
+The keys call `vim.treesitter.select()`, the same as Neovim's built-in
+`an`/`in` (`:help treesitter-incremental-selection`). Those also work after an
+operator, e.g. `dan` deletes the parent node.
+
+mini.ai is disabled, so `a`/`i` text objects are Neovim's built-in ones
+(`:help text-objects`), for an exact target (`v`, `d`, `y`, `c` + `a`/`i` + id):
+
+| Id | Object |
+| --- | --- |
+| `B` / `{` | `{}` block |
+| `b` / `(` | `()` block |
+| `[` / `<` | `[]` / `<>` block |
+| `"` / `'` / `` ` `` | Quoted string |
+| `t` | XML/HTML tag |
+| `p` / `s` | Paragraph / sentence |
+| `w` / `W` | Word / WORD |
+
+There is no built-in function, class, or argument object. Use `<C-Space>`
+or `an` until the selection covers it.
+
+On macOS, Ctrl+Space is also the default shortcut for switching input source.
+If more than one keyboard layout is set up, turn that shortcut off in System
+Settings > Keyboard > Keyboard Shortcuts > Input Sources, or Neovim never gets
+the key.
 
 ### Messages and notifications
 

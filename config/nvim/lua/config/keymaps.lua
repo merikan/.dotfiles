@@ -25,6 +25,19 @@ for _, mode in ipairs { "n", "i", "v" } do
   pcall(vim.keymap.del, mode, "<A-j>")
   pcall(vim.keymap.del, mode, "<A-k>")
 end
+-- grow/shrink selection by treesitter node (shorter keys for native an/in)
+local function ts_select(dir)
+  return function()
+    if vim.treesitter.get_parser(nil, nil, { error = false }) then
+      vim.treesitter.select(dir == 1 and "parent" or "child", vim.v.count1)
+    else
+      vim.lsp.buf.selection_range(dir * vim.v.count1)
+    end
+  end
+end
+map("n", "<C-space>", "v<C-space>", { remap = true, desc = "Start node selection" })
+map("x", "<C-space>", ts_select(1), { desc = "Grow selection" })
+map("x", "<BS>", ts_select(-1), { desc = "Shrink selection" })
 
 -- Save without formatting
 map("n", "<A-s>", "<cmd>noautocmd w<CR>", { desc = "Save without formatting" })
