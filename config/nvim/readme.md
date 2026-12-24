@@ -373,6 +373,27 @@ To place cursors from a search or the quickfix list: `:g/pattern/normal! nQ`,
 
 `Q` used to replay the last recorded macro. Use `@@` or `@q` for that now.
 
+### Folding
+
+LazyVim defaults, nothing changed in my config. Folds come from the LSP when
+the server provides folding ranges, else treesitter, else indent. Everything
+starts open (`foldlevel=99`), and a closed fold shows its first line with
+syntax highlighting.
+
+| Key | Action |
+| --- | --- |
+| `za` | Toggle the fold under the cursor |
+| `zc` / `zo` | Close / open the fold under the cursor |
+| `zC` / `zO` | Close / open it and all folds inside it |
+| `zM` / `zR` | Close / open all folds in the buffer |
+| `zm` / `zr` | Close / open one more level in the buffer |
+| `zv` | Open just enough folds to show the cursor line |
+| `zj` / `zk` | Move to the next / previous fold |
+| `[z` / `]z` | Move to the start / end of the current fold |
+
+`zMzv` collapses everything except where you are. Folds are saved with the
+session.
+
 ### Messages and notifications
 
 Notifications (`vim.notify`) are shown by the Snacks notifier. Messages
