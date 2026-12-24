@@ -316,6 +316,63 @@ If more than one keyboard layout is set up, turn that shortcut off in System
 Settings > Keyboard > Keyboard Shortcuts > Input Sources, or Neovim never gets
 the key.
 
+### Multiple cursors
+
+Built into Neovim 0.13, no plugin (`:help multicursor`). Commands, insert-mode
+typing, and macros replay at every cursor. `u` undoes the edits at all cursors
+at once. Registers are per cursor, and the yanks are joined when the session
+ends.
+
+Typical flow:
+
+1. Place cursors: `Q` on each spot, `vipQ` for every line of a paragraph, or
+   `zq*` for every match of the word under the cursor.
+2. Edit as usual, e.g. `ciw`, `A;`, `dd`.
+3. `<Esc><Esc>` leaves insert mode and clears the cursors.
+
+| Key | Mode | Action |
+| --- | --- | --- |
+| `Q` | Normal | Toggle a cursor at the cursor position (`1Q` add, `2Q` remove) |
+| `Q` | Visual | Add a cursor on each selected line, at the cursor column |
+| `zq{motion}` | Normal | Add a cursor at every target of a motion, to end of buffer |
+| `zq{motion}` | Visual | Same, limited to the selection |
+| `<C-LeftMouse>` | Normal | Toggle a cursor at the click (mouse is off in my config) |
+| `q=` | Normal | Toggle follow mode: motions like `w`, `fx` move every cursor |
+| `]C` / `[C` | Normal | Jump to next / previous cursor (`]CQ` removes them one by one) |
+| `g<C-a>` | Normal | Insert 1, 2, 3, ... at the cursors (count sets the start) |
+| `<Esc>` | Normal | Clear the cursors (LazyVim, also clears search highlight) |
+| `<C-l>` | Normal | Clear the cursors (Neovim default) |
+| `gQ` | Normal | Restore the last cursors |
+
+`zq` examples: `zqw` every word, `zqgn` every search match, `zq*gvc` change
+every match of the word under the cursor, `vipzqw` every word in the paragraph.
+`zq` does not take text objects.
+
+Search and replace with cursors. A search motion after `zq` puts a cursor on
+every match and sets each cursor's visual area to its match, so `gv` selects
+the match at every cursor:
+
+```text
+/foo<CR>        search
+zqgn            cursor on every match
+gvc             select each match, change it
+bar<Esc><Esc>   type the replacement, leave insert, clear cursors
+```
+
+- `zq*gvc` does the same for the word under the cursor, without a search.
+- `vipzqgn` then `gvc` changes only the matches inside a selection.
+- Before typing, `]C` steps through the cursors and `Q` drops one you don't
+  want.
+
+Unlike `:%s/foo/bar/g`, you see the change at every match as you type, and you
+can edit around the match too. To review each match before changing it, use
+`cgn` and `.` instead.
+
+To place cursors from a search or the quickfix list: `:g/pattern/normal! nQ`,
+`:cdo normal! Q`.
+
+`Q` used to replay the last recorded macro. Use `@@` or `@q` for that now.
+
 ### Messages and notifications
 
 Notifications (`vim.notify`) are shown by the Snacks notifier. Messages
